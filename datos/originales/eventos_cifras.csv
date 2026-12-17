@@ -1,0 +1,4 @@
+evento,metrica,valor_nominal,unidad,fecha_referencia,fuente_url,nota
+Avengers: Endgame,taquilla_estreno_musd,1223.0,M USD de 2019,2019-04,https://www.boxofficemojo.com/news/?id=4507,"Fin de semana de estreno (3 días), todo el mundo; Disney anunció 1.209 M estimados"
+Avengers: Endgame,taquilla_total_musd,2797.5,M USD de 2019,2019-04,https://www.boxofficemojo.com/news/?id=4507,"Taquilla total en cines, todo el mundo"
+Mundial 2026,asistencia_m,6.81,millones de espectadores,2026-07,https://ca.sports.yahoo.com/news/total-record-breaking-attendance-numbers-214338290.html,"104 partidos en 39 días; cifra de FIFA citada por prensa"

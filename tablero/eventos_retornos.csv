@@ -1,0 +1,10 @@
+evento,empresa,ventana,retorno_empresa_pct,retorno_sp500_pct,exceso_pp,dias_bolsa
+GTA VI,Take-Two (TTWO),2_anios_antes,28.54,11.84,16.7,250.0
+GTA VI,Take-Two (TTWO),1_anio_antes,0.71,11.46,-10.75,123.0
+GTA VI,Take-Two (TTWO),6_meses_antes,-9.04,-0.41,-8.63,128.0
+GTA VI,Take-Two (TTWO),mes_lanzamiento,-3.39,-2.81,-0.58,19.0
+Avengers: Endgame,Disney (DIS),2_anios_antes,-11.12,10.55,-21.68,252.0
+Avengers: Endgame,Disney (DIS),1_anio_antes,15.26,1.45,13.81,128.0
+Avengers: Endgame,Disney (DIS),6_meses_antes,22.19,10.06,12.13,123.0
+Avengers: Endgame,Disney (DIS),mes_lanzamiento,-5.1,-3.87,-1.22,21.0
+Avengers: Endgame,Disney (DIS),6_meses_despues,-0.69,7.86,-8.54,107.0

@@ -301,10 +301,72 @@
   .gx-mini-l { fill: var(--muted); font-size: 12px; font-family: var(--cond); font-weight: 600; letter-spacing: .04em; }
   .gx-mini-v { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .gx-det-t { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* ===== Pestañas de comparación con eventos ajenos ===== */
+  .gx { --ev-mu: #38c8f0; --ev-av: #ffb02e; }
+  .gx-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px max(5vw, 16px); background: #050507; border-bottom: 1px solid rgba(255,255,255,.08); position: relative; z-index: 2; }
+  .gx-tabs button { appearance: none; border: 0; background: transparent; color: #cfcfd8; font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; }
+  .gx-tabs button:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .gx-tabs button[aria-pressed="true"] { background: #fff; color: #0b0b12; }
+  .gx-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .gx-ev { display: none; }
+  .w-mundial .gx-main, .w-avengers .gx-main { display: none; }
+  .w-mundial #ev-mundial, .w-avengers #ev-avengers { display: block; }
+  .w-mundial .gx-top b, .w-avengers .gx-top b { display: none; }
+  .gx-ev { --bg: #0c0d1b; --bg-rgb: 12, 13, 27; --panel: #15172c; --panel2: #1b1d36; --panel-rgb: 22, 20, 48; --line: #2c2d4f; --ink: #fff; --muted: #ccc2f5; --title: #fff; --gold: #fde9c4; --tip: #070810; --press: #fff; --press-ink: #0b0b12;
+    background: var(--bg); color: var(--ink); }
+  .gx-ev.ev-mundial { --ev: var(--ev-mu); --card-grad: linear-gradient(160deg, #0f4a5e 0%, #1a2a52 50%, #5a1f5a 100%); }
+  .gx-ev.ev-avengers { --ev: var(--ev-av); --card-grad: linear-gradient(160deg, #5a3a10 0%, #2e1d4a 50%, #5a1f5a 100%); }
+  .gx-ev-hero { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 72px); }
+  .gx-ev-bg { position: absolute; inset: 0; z-index: -1; }
+  .ev-mundial .gx-ev-bg { background: radial-gradient(60% 90% at 90% 10%, rgba(56,200,240,.45), transparent 70%), radial-gradient(60% 90% at 70% 100%, rgba(255,61,139,.35), transparent 70%), linear-gradient(120deg, #0c0d1b 0%, #102a3a 50%, #2a1440 100%); }
+  .ev-avengers .gx-ev-bg { background: radial-gradient(60% 90% at 90% 10%, rgba(255,176,46,.40), transparent 70%), radial-gradient(60% 90% at 70% 100%, rgba(255,61,139,.35), transparent 70%), linear-gradient(120deg, #0c0d1b 0%, #2a1d3a 50%, #3a1430 100%); }
+  .gx-ev h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(34px, 5vw, 58px); line-height: 1.02; margin: 0 0 16px; text-transform: uppercase; max-width: 22ch; }
+  .gx-ev h1 b { font-weight: 400; color: var(--ev); }
+  .gx-ev .gx-kick { color: var(--ev); }
+  .gx-ev .gx-lede { max-width: 62ch; }
+  .gx-evkpis { margin-top: 0; }
+  .gx-ev .gx-kpi { background: var(--card-grad); border-color: rgba(255,255,255,.12); }
+  .gx-ev .gx-kpi-n b { font-weight: 400; }
+  .gx-ev .gx-card:not(.gx-kpi) { background: rgba(var(--panel-rgb), .85); }
+  .gx-ev .gx-cc { background: var(--card-grad); }
+  .gx-ev .gx-frase-p { color: #fff; }
+  .gx-ev .gx-eyebrow { color: var(--ev); }
+  .gx.gx .gx-ev h1 b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ev); -webkit-text-fill-color: currentColor; text-shadow: 0 0 22px rgba(0,0,0,.35); }
+  .gx.gx .gx-ev .gx-cc:nth-child(n) { background: var(--card-grad); }
+  .gx.gx .gx-ev .gx-kick { color: var(--ev); text-shadow: none; }
+  .gx-evwide { margin-top: 14px; }
+
+  /* Fotos en las pestañas de eventos */
+  .gx-ev-photo { position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; z-index: -1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
+  .ev-mundial .gx-ev-photo { object-position: 30% 30%; }
+  .ev-avengers .gx-ev-photo { object-position: 50% 25%; }
+  .gx-ev-hero { min-height: clamp(420px, 56vh, 560px); }
+  .gx-ev-hero .gx-in { position: relative; }
+  .gx-ev-hero h1, .gx-ev-hero .gx-lede, .gx-ev-hero .gx-kick { text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+  .gx-ev-hero .gx-lede, .gx-ev-hero h1 { max-width: 560px; }
+  .gx-evb { position: relative; isolation: isolate; overflow: hidden; }
+  .gx-evbg { position: absolute; inset: 0; z-index: -1; }
+  .gx-evbg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gx-evbg::after { content: ""; position: absolute; inset: 0; }
+  .ev-mundial .gx-evbg::after { background: linear-gradient(180deg, rgba(12,13,27,.92) 0%, rgba(12,13,27,.3) 18%, rgba(12,13,27,.3) 82%, rgba(12,13,27,.94) 100%), linear-gradient(140deg, rgba(10,50,80,.55), rgba(70,20,80,.45)); }
+  .ev-avengers .gx-evbg::after { background: linear-gradient(180deg, rgba(12,13,27,.92) 0%, rgba(12,13,27,.3) 18%, rgba(12,13,27,.3) 82%, rgba(12,13,27,.94) 100%), linear-gradient(140deg, rgba(40,20,90,.55), rgba(90,30,70,.45)); }
+  .gx-evc { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
+  .gx-evb .gx-eyebrow, .gx-evb h3 { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .gx-ev .gx-card:not(.gx-kpi), .gx-ev .gx-frase { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  @media (max-width: 700px) { .gx-ev-photo { width: 100%; opacity: .45; -webkit-mask-image: none; mask-image: none; } }
+  .gx-ev-cred { position: absolute; right: max(5vw, 16px); bottom: 10px; margin: 0; font-size: 12px; color: rgba(255,255,255,.7); z-index: 1; text-shadow: 0 1px 6px #000; }
 </style>
 
-<div class="gx t-ambos" data-read lang="es">
+<div class="gx t-ambos w-juegos" data-read lang="es">
   <div class="gx-top"><b class="x-ambos">Análisis de mercado · GTA V vs GTA VI</b><b class="x-v">Análisis de mercado · GTA V</b><b class="x-vi">Análisis de mercado · GTA VI</b><span>Proyecto académico independiente · no afiliado a Rockstar Games ni a Take-Two</span></div>
+  <nav class="gx-tabs" aria-label="Comparaciones">
+    <button type="button" data-ctl="vista" data-val="juegos" aria-pressed="true">GTA V vs GTA VI</button>
+    <button type="button" data-ctl="vista" data-val="mundial" aria-pressed="false">GTA VI vs Mundial 2026</button>
+    <button type="button" data-ctl="vista" data-val="avengers" aria-pressed="false">GTA VI vs Avengers: Endgame</button>
+  </nav>
+  <div class="gx-main">
   <header class="gx-band gx-hero" id="encabezado">
     <div class="gx-scene gx-scene-v" aria-hidden="true"><img src="/_blob/f7597bd2ef93271ebd4edd6625728d6b" alt=""></div>
     <div class="gx-scene gx-scene-vi" aria-hidden="true"><img src="/_blob/a19c7651ce1e235c631e623041621d04" alt=""></div>
@@ -593,10 +655,86 @@
       </ul>
     </details>
   </div>
+  </div>
+
+  <section class="gx-ev ev-mundial" id="ev-mundial" aria-labelledby="ev-mundial-h">
+    <div class="gx-band gx-ev-hero"><div class="gx-ev-bg" aria-hidden="true"></div><img class="gx-ev-photo" src="/_blob/ff6760b998e7f8b6e193788c3acf68b1" alt="" aria-hidden="true">
+      <p class="gx-ev-cred">Imágenes: FIFA y prensa deportiva · uso académico</p><div class="gx-in">
+        <p class="gx-kick">Mundial: 11 jun – 19 jul 2026 · GTA VI: 19 nov 2026</p>
+        <h1 id="ev-mundial-h">El Mundial ganó en <b>atención</b>; GTA VI, en <b>"me reporto enfermo"</b></h1>
+        <p class="gx-lede">El torneo, jugado en EE. UU., México y Canadá, fue lo más buscado del año. Aun así, la semana en que empezó no subieron las búsquedas de "call in sick" en EE. UU.; con GTA VI sí.</p>
+        <div class="gx-chips"><span><i class="gx-dot gx-dot-vi"></i>GTA VI</span><span><i class="gx-dot" style="background:var(--ev);box-shadow:0 0 10px var(--ev)"></i>Mundial 2026</span></div>
+      </div>
+    </div>
+    <div class="gx-band gx-evb"><div class="gx-evbg" aria-hidden="true"><img src="/_blob/7ccd6b75391cd9ad8246ad73f2cbad0f" alt="" loading="lazy"></div><div class="gx-in">
+      <div class="gx-kpis gx-evkpis">
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Interés en Google · mes del Mundial</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_interes" data-field="interes" data-where="evento=Mundial 2026&amp;meses_desde=0" data-fmt="n0">—</b></p><p class="gx-kpi-s">de 100. GTA VI llegó a <b>22</b> en su mes, en la misma consulta.</p></div>
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">"call in sick" · semana inaugural del Mundial</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_cis" data-field="var_vs_8_previas_pct" data-where="evento=Mundial 2026&amp;semanas_desde=0" data-fmt="pct">—</b></p><p class="gx-kpi-s">Frente a las 8 semanas previas, en EE. UU. GTA VI: <b>+31,9 %</b>.</p></div>
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Espectadores en estadios</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_resumen" data-field="valor" data-where="evento=Mundial 2026&amp;metrica=asistencia_m" data-fmt="mill">—</b></p><p class="gx-kpi-s">104 partidos en 39 días (FIFA, citado por prensa). GTA VI: <b>32,5 M</b> copias en preventa.</p></div>
+
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Bolsa</p><p class="gx-kpi-n">No aplica</p><p class="gx-kpi-s">La FIFA no cotiza en bolsa, así que no hay una acción que comparar con Take-Two.</p></div>
+      </div>
+      <div class="gx-grid2" style="margin-top:14px">
+        <div class="gx-card"><h3>Interés de búsqueda por mes</h3><p class="gx-note">Una sola consulta de Google Trends con "GTA 6" y "World Cup": misma escala de 0 a 100. Mes 0 = mes del evento.</p>
+          <div class="gx-chart" data-draw="ev-interes" data-ev="Mundial 2026" data-source="ev_interes"></div></div>
+        <div class="gx-card"><h3>"call in sick" en EE. UU., por semana</h3><p class="gx-note">Índice 100 = promedio de las 8 semanas previas a cada evento. Semana 0 = semana del evento.</p>
+          <div class="gx-chart" data-draw="ev-cis" data-ev="Mundial 2026" data-source="ev_cis"></div></div>
+      </div>
+    </div></div>
+    <div class="gx-band gx-evb gx-evc"><div class="gx-evbg" aria-hidden="true"><img src="/_blob/3773caaf02a126f2cc01d550cc8708f5" alt="" loading="lazy"></div><div class="gx-in">
+      <p class="gx-eyebrow">En pocas palabras</p>
+      <div class="gx-ccs">
+          <article class="gx-cc"><p class="gx-cc-t">Atención</p><h3 class="gx-cc-h">El Mundial se buscó 4,5 veces más</h3><p class="gx-cc-b">En su mes de mayor interés, el Mundial llegó a <b>100</b> y GTA VI a <b>22</b>, medidos en la misma consulta. Un torneo global supera a cualquier lanzamiento.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Trabajo</p><h3 class="gx-cc-h">Solo GTA VI movió el "call in sick"</h3><p class="gx-cc-b">La semana inaugural del Mundial, las búsquedas quedaron <b>4,0 %</b> por debajo de lo normal. La de GTA VI, <b>31,9 %</b> por encima: su máximo en dos años.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Por qué podría ser</p><h3 class="gx-cc-h">Un juego se estrena una vez; un torneo dura 39 días</h3><p class="gx-cc-b">Hipótesis: el Mundial reparte la atención en muchos partidos y se puede ver en el trabajo; un videojuego concentra el deseo de jugar en uno o dos días. Los datos no lo prueban.</p></article>
+      </div>
+      <div class="gx-frase"><p class="gx-frase-t">En una frase</p>
+        <p class="gx-frase-p">Más atención no significa más ausencias: el Mundial ganó en búsquedas, pero solo GTA VI dejó señal de gente pensando en faltar al trabajo.</p>
+        <p class="gx-frase-n">Describe lo que pasó; no prueba causas. "World Cup" solo cuenta búsquedas en inglés, así que el interés real del Mundial es aún mayor. "call in sick" es una búsqueda, no una falta real.</p></div>
+    </div></div>
+  </section>
+
+  <section class="gx-ev ev-avengers" id="ev-avengers" aria-labelledby="ev-avengers-h">
+    <div class="gx-band gx-ev-hero"><div class="gx-ev-bg" aria-hidden="true"></div><img class="gx-ev-photo" src="/_blob/724c04ffa730a1b15f8a4e06a6b39594" alt="" aria-hidden="true">
+      <p class="gx-ev-cred">Imágenes: Marvel Studios · uso académico</p><div class="gx-in">
+        <p class="gx-kick">Avengers: Endgame: 26 abr 2019 · GTA VI: 19 nov 2026 · USD de nov 2026</p>
+        <h1 id="ev-avengers-h">GTA VI hizo en un día <b>2,4 veces</b> el estreno de Endgame</h1>
+        <p class="gx-lede">Endgame tuvo el mejor estreno de la historia del cine. En dólares de hoy, GTA VI lo superó en un solo día. En los dos casos, la acción de la empresa quedó por debajo del mercado en el mes del estreno.</p>
+        <div class="gx-chips"><span><i class="gx-dot gx-dot-vi"></i>GTA VI · Take-Two</span><span><i class="gx-dot" style="background:var(--ev);box-shadow:0 0 10px var(--ev)"></i>Endgame · Disney</span></div>
+      </div>
+    </div>
+    <div class="gx-band gx-evb"><div class="gx-evbg" aria-hidden="true"><img src="/_blob/35572306277deeebe737f5a0bb50e303" alt="" loading="lazy"></div><div class="gx-in">
+      <div class="gx-kpis gx-evkpis">
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Taquilla del fin de semana de estreno</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_resumen" data-field="valor" data-where="evento=Avengers: Endgame&amp;metrica=taquilla_estreno_musd" data-fmt="musd">—</b></p><p class="gx-kpi-s">USD de hoy, 3 días, todo el mundo. GTA VI en su primer día: <b>3.790 M</b>.</p></div>
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Taquilla total en cines</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_resumen" data-field="valor" data-where="evento=Avengers: Endgame&amp;metrica=taquilla_total_musd" data-fmt="musd">—</b></p><p class="gx-kpi-s">USD de hoy. Menos que el primer día de GTA VI, que aún falta verificar en el informe oficial.</p></div>
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">Disney frente al S&amp;P 500 · mes del estreno</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_retornos" data-field="exceso_pp" data-where="evento=Avengers: Endgame&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></p><p class="gx-kpi-s">Take-Two con GTA VI: <b>−0,6 pp</b>. Mismo patrón.</p></div>
+        <div class="gx-card gx-kpi gx-evk"><p class="gx-kpi-l">"call in sick" · semana del estreno</p><p class="gx-kpi-n"><b data-draw="fv" data-source="ev_cis" data-field="var_vs_8_previas_pct" data-where="evento=Avengers: Endgame&amp;semanas_desde=0" data-fmt="pct">—</b></p><p class="gx-kpi-s">Frente a las 8 semanas previas, en EE. UU. GTA VI: <b>+31,9 %</b>.</p></div>
+      </div>
+      <div class="gx-card gx-evwide"><h3>Empresa frente al mercado, por periodo</h3><p class="gx-note">Retorno de la acción menos el S&amp;P 500, en puntos porcentuales. Mismas ventanas que en GTA V vs GTA VI. GTA VI aún no tiene "6 meses después".</p>
+        <div class="gx-chart" data-draw="ev-bolsa" data-source="ev_retornos"></div></div>
+      <div class="gx-grid2" style="margin-top:14px">
+        <div class="gx-card"><h3>Interés de búsqueda por mes</h3><p class="gx-note">Una sola consulta de Google Trends con "GTA 6" y "Avengers Endgame": misma escala de 0 a 100. Mes 0 = mes del estreno.</p>
+          <div class="gx-chart" data-draw="ev-interes" data-ev="Avengers: Endgame" data-source="ev_interes"></div></div>
+        <div class="gx-card"><h3>"call in sick" en EE. UU., por semana</h3><p class="gx-note">Índice 100 = promedio de las 8 semanas previas a cada estreno. Semana 0 = semana del estreno.</p>
+          <div class="gx-chart" data-draw="ev-cis" data-ev="Avengers: Endgame" data-source="ev_cis"></div></div>
+      </div>
+    </div></div>
+    <div class="gx-band gx-evb gx-evc"><div class="gx-evbg" aria-hidden="true"><img src="/_blob/0475bd3c16723685b60556b078f68c58" alt="" loading="lazy"></div><div class="gx-in">
+      <p class="gx-eyebrow">En pocas palabras</p>
+      <div class="gx-ccs">
+          <article class="gx-cc"><p class="gx-cc-t">Dinero</p><h3 class="gx-cc-h">Un día de GTA VI vale más que todo Endgame en cines</h3><p class="gx-cc-b">En dólares de hoy, GTA VI hizo <b>3.790 M</b> el primer día; Endgame, <b>1.608 M</b> en su fin de semana de estreno y <b>3.679 M</b> en toda su temporada. Ojo: un juego cuesta unas 6 veces más que una entrada de cine.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Bolsa</p><h3 class="gx-cc-h">El estreno tampoco movió a Disney</h3><p class="gx-cc-b">En el mes del estreno, Disney quedó <b>1,2 pp</b> por debajo del mercado, y 6 meses después, <b>8,5 pp</b> por debajo. Endgame pesa poco dentro de una empresa del tamaño de Disney.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Atención y trabajo</p><h3 class="gx-cc-h">GTA VI se buscó unas 4 veces más</h3><p class="gx-cc-b">En su mes, GTA VI llegó a <b>22</b> y Endgame a <b>5</b> en la misma consulta. Endgame no movió el "call in sick" (<b>−3,2 %</b>); GTA VI sí (<b>+31,9 %</b>).</p></article>
+      </div>
+      <div class="gx-frase"><p class="gx-frase-t">En una frase</p>
+        <p class="gx-frase-p">Los dos rompieron récords de ventas y en ninguno la acción ganó el mes del estreno; solo GTA VI dejó señal de gente pensando en faltar al trabajo.</p>
+        <p class="gx-frase-n">Describe lo que pasó; no prueba causas. Taquilla de Box Office Mojo y Disney (1.223 M y 2.797,5 M USD de 2019) ajustada con el CPI de abril de 2019 (×1,315). La serie de "call in sick" de Endgame es otra consulta de Google Trends; por eso se compara en índice.</p></div>
+    </div></div>
+  </section>
 </div>
 
 <script>
-  window.GXS = { juego: "ambos", esc: "conservador", vent: "mes_lanzamiento" };
+  window.GXS = { juego: "ambos", esc: "conservador", vent: "mes_lanzamiento", vista: "juegos" };
   window.GX = (function () {
     const loc = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", ""], minus: "−" });
     const f = {
@@ -669,7 +807,7 @@
       svg.append("text").attr("class", "gx-axl").attr("x", (m.l + W - m.r) / 2).attr("y", H - 4).attr("text-anchor", "middle").text(o.xLabel);
       if (o.ref !== undefined) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(o.ref)).attr("y2", y(o.ref)).style("stroke", "rgba(255,255,255,.35)").attr("stroke-dasharray", "2 4");
       svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--gold)").attr("stroke-dasharray", "5 4");
-      svg.append("text").attr("class", "gx-mut").attr("x", x(0) + 5).attr("y", m.t + 11).style("fill", "var(--gold)").text("Lanzamiento");
+      svg.append("text").attr("class", "gx-mut").attr("x", x(0) + 5).attr("y", m.t + 11).style("fill", "var(--gold)").text(o.zero || "Lanzamiento");
       const line = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
       series.forEach((s) => {
         const g = svg.append("g").attr("opacity", s.op);
@@ -798,15 +936,44 @@
     const dias = (j, s) => Math.round((Date.UTC(...s.split("-").map((v, i) => +v - (i === 1 ? 1 : 0))) - Date.UTC(...LANZ[j].split("-").map((v, i) => +v - (i === 1 ? 1 : 0)))) / 864e5);
 
     // Controles: guardan la elección y vuelven a dibujar lo que depende de ella
-    const DEP = { juego: ["g-exceso", "g-trayectoria", "g-ingresos", "g-cis", "g-interes", "v-detalle"], vent: ["v-detalle", "g-exceso", "g-trayectoria"], esc: ["esc-nombre", "kpi-proy", "g-ingresos", "ing-otro"] };
+    const DEP = { vista: ["ev-interes", "ev-cis", "ev-bolsa"], juego: ["g-exceso", "g-trayectoria", "g-ingresos", "g-cis", "g-interes", "v-detalle"], vent: ["v-detalle", "g-exceso", "g-trayectoria"], esc: ["esc-nombre", "kpi-proy", "g-ingresos", "ing-otro"] };
     window.GXset = (k, v) => {
       GXS[k] = v;
+      if (k === "vista") document.querySelectorAll(".gx").forEach((g) => { g.classList.remove("w-juegos", "w-mundial", "w-avengers"); g.classList.add("w-" + v); });
       if (k === "juego") document.querySelectorAll(".gx").forEach((g) => { g.classList.remove("t-ambos", "t-v", "t-vi"); g.classList.add(v === "GTA V" ? "t-v" : v === "GTA VI" ? "t-vi" : "t-ambos"); });
       document.querySelectorAll(`[data-ctl="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === v)));
       (DEP[k] || []).forEach((n) => dash.draw(n));
     };
     document.querySelectorAll("[data-ctl]").forEach((b) => b.addEventListener("click", () => GXset(b.dataset.ctl, b.dataset.val)));
 
+
+    const EVC = { "GTA VI": "var(--vi)", "Mundial 2026": "var(--ev-mu)", "Avengers: Endgame": "var(--ev-av)" };
+    dash.draw("ev-interes", (el) => {
+      if (!okAll("ev_interes")) return placeholder(el, ["ev_interes"]);
+      if (!el.offsetParent) return;
+      const rows = dash.data("ev_interes").data, ev = el.dataset.ev;
+      const series = ["GTA VI", ev].map((n) => ({ name: n === "GTA VI" ? "GTA VI" : n.replace("Avengers: ", ""), color: EVC[n], op: 1,
+        points: rows.filter((r) => r.evento === n).map((r) => ({ x: num(r.meses_desde), y: num(r.interes), label: r.mes })).sort((a, b) => a.x - b.x) }));
+      lineChart(el, series, { aria: "Líneas del interés de búsqueda mensual de GTA VI y " + ev + " por meses desde el evento", xLabel: "Meses desde el evento", y0: 0, snap: 0.6, fmt: f.n0, zero: "Evento", head: (d) => (d >= 0 ? "Mes +" : "Mes ") + d });
+    });
+    dash.draw("ev-cis", (el) => {
+      if (!okAll("ev_cis")) return placeholder(el, ["ev_cis"]);
+      if (!el.offsetParent) return;
+      const rows = dash.data("ev_cis").data, ev = el.dataset.ev;
+      const series = ["GTA VI", ev].map((n) => ({ name: n === "GTA VI" ? "GTA VI" : n.replace("Avengers: ", ""), color: EVC[n], op: 1,
+        points: rows.filter((r) => r.evento === n).map((r) => ({ x: num(r.semanas_desde), y: num(r.indice_base100), label: r.semana })).sort((a, b) => a.x - b.x) }));
+      lineChart(el, series, { aria: "Líneas del índice de búsquedas de call in sick en EE. UU. para GTA VI y " + ev + " por semanas desde el evento", xLabel: "Semanas desde el evento", y0: 50, ref: 100, snap: 0.6, fmt: f.n1, zero: "Evento", head: (d) => (d >= 0 ? "Semana +" : "Semana ") + d });
+    });
+    dash.draw("ev-bolsa", (el) => {
+      if (!okAll("ev_retornos")) return placeholder(el, ["ev_retornos"]);
+      if (!el.offsetParent) return;
+      const rows = dash.data("ev_retornos").data, narrow = el.clientWidth < 760;
+      const cats = VENT.map(([k, l]) => ({ key: k, label: narrow ? corto[k] : l }));
+      const groups = [["GTA VI", "TTWO · GTA VI"], ["Avengers: Endgame", "Disney · Endgame"]].map(([e, n]) => ({ name: n, color: EVC[e], op: 1, values: Object.fromEntries(VENT.map(([k]) => {
+        const r = rows.find((r) => r.evento === e && r.ventana === k); return [k, r ? num(r.exceso_pp) : NaN]; })) }));
+      groupedBars(el, cats, groups, { id: "evb", sel: "mes_lanzamiento", aria: "Barras agrupadas del retorno de Take-Two y de Disney menos el S&P 500 por periodo",
+        tick: (v) => f.n0(v), label: (v) => (v > 0 ? "+" : "") + f.n1(v), fmt: f.pp, missing: "aún no" });
+    });
     dash.draw("v-detalle", (el) => {
       if (!okAll("retornos")) return placeholder(el, ["retornos"]);
       const rows = dash.data("retornos").data, k = GXS.vent;
