@@ -6,11 +6,17 @@
   #dash-root { --dash-gutter: 0; }
   .gx {
     --bg: #160a2b; --panel: #211040; --panel2: #2b1450; --line: #3e2166; --ink: #fff3ea; --muted: #cbb7dc;
-    --v: #2ee6d6; --vi: #ff3d8b; --gold: #ffc24a; --sun: #ff7a3d; --grid: rgba(255,255,255,.09);
+    --v: #7ed957; --vi: #ff3d8b; --gold: #ffc24a; --sun: #ff7a3d; --grid: rgba(255,255,255,.09);
+    --alt: #1d0c38; --tip: #0f0620; --press: linear-gradient(90deg, #ff3d8b, #ff7a3d); --press-ink: #1a0826;
     --disp: "GX Anton", Impact, "Arial Narrow", sans-serif; --cond: "GX Barlow", "Arial Narrow", sans-serif;
     color-scheme: dark; background: var(--bg); color: var(--ink); font-family: var(--font-anthropic-sans), system-ui, sans-serif;
     font-size: 16px; line-height: 1.55; overflow-x: clip;
   }
+  .gx.t-v { --bg: #0e1311; --panel: #172019; --panel2: #1d2a21; --line: #2f4033; --ink: #f2f5ee; --muted: #b3c0b0; --gold: #f5b942; --sun: #7ed957;
+    --alt: #131b15; --tip: #080c09; --press: linear-gradient(90deg, #7ed957, #c8e86a); --press-ink: #0b1209; }
+  .gx.t-ambos { --bg: #141019; --panel: #1e1826; --panel2: #261e31; --line: #3a2f47; --ink: #f6f1ee; --muted: #c2b8cc; --gold: #ffd166;
+    --alt: #19131f; --tip: #0c0910; --press: linear-gradient(90deg, #7ed957, #ff3d8b); --press-ink: #120c16; }
+  .gx { transition: background-color .4s ease; }
   .gx *, .gx *::before { box-sizing: border-box; min-width: 0; }
   .gx-band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px); }
   .gx-in { max-width: 1240px; margin: 0 auto; }
@@ -19,6 +25,22 @@
   .gx-hero { position: relative; min-height: clamp(540px, 74vh, 700px); display: flex; align-items: flex-start; overflow: hidden; padding-top: clamp(28px, 5vw, 64px); padding-bottom: 210px; }
   .gx-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .gx-hero .gx-in { position: relative; width: 100%; }
+  .gx-hero { background: var(--bg); }
+  .t-v .gx-scene-vi, .t-vi .gx-scene-v, .gx-cut { opacity: 0; }
+  .t-ambos .gx-cut { opacity: 1; }
+  .t-ambos .gx-scene-v { clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%); }
+  .t-ambos .gx-scene-vi { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+  .gx-cut { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .t-v .gx-hero-txt { text-shadow: 3px 3px 0 #000, 0 2px 16px rgba(0,0,0,.7); }
+  .t-v .gx h1, .gx.t-v h1 { letter-spacing: .01em; }
+  .gx.t-v h1 b { color: var(--v); }
+  .gx.t-ambos h1 b { background: linear-gradient(90deg, var(--v), var(--vi)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .gx.t-vi h1 b { text-shadow: 0 0 22px rgba(255,61,139,.7); }
+  .gx-wm { font-family: var(--disp); font-size: 24px; line-height: 1; padding: 5px 10px 4px; display: inline-block; }
+  .gx-wm-v { color: #fff; background: #000; border: 3px solid #fff; box-shadow: 4px 4px 0 var(--v); text-shadow: none; }
+  .gx-wm-vi { background: linear-gradient(100deg, #ff3d8b, #ff7a3d 55%, #ffc24a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; padding-left: 0; font-size: 28px; }
+  .gx-chips .gx-wm-w { display: inline-flex; align-items: center; gap: 10px; }
+  .t-v .gx-wm-w.vi, .t-vi .gx-wm-w.v { opacity: .4; }
   .gx-hero-txt { max-width: 640px; text-shadow: 0 2px 18px rgba(22,10,43,.85); }
   .gx-kick { font-family: var(--cond); font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 10px; }
   .gx h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.02; margin: 0 0 16px; letter-spacing: .005em; }
@@ -37,7 +59,7 @@
   .gx-seg { display: inline-flex; flex-wrap: wrap; background: rgba(22,10,43,.72); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
   .gx-seg button { appearance: none; border: 0; background: transparent; color: var(--ink); font-family: var(--cond); font-weight: 600; font-size: 16px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
   .gx-seg button:hover { background: rgba(255,255,255,.08); }
-  .gx-seg button[aria-pressed="true"] { background: linear-gradient(90deg, var(--vi), var(--sun)); color: #1a0826; }
+  .gx-seg button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); }
   .gx-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   /* Cifras clave */
@@ -54,7 +76,7 @@
   .gx-sec h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; margin: 0 0 10px; }
   .gx-sec h2 em { font-style: normal; color: var(--gold); }
   .gx-sec-p { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
-  .gx-alt { background: linear-gradient(180deg, #1d0c38, #160a2b); }
+  .gx-alt { background: linear-gradient(180deg, var(--alt), var(--bg)); }
   .gx-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
   .gx-card h3 { font-family: var(--cond); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 0 0 4px; }
   .gx-note { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
@@ -82,7 +104,7 @@
   .gx-chart .gx-val { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .gx-chart .gx-mut { fill: var(--muted); font-size: 12px; }
   .gx-chart .gx-name { font-family: var(--cond); font-weight: 600; font-size: 15px; }
-  .gx-tip { position: absolute; pointer-events: none; background: #0f0620; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.5); border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.45; white-space: nowrap; z-index: 3; color: var(--ink); }
+  .gx-tip { position: absolute; pointer-events: none; background: var(--tip); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.5); border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.45; white-space: nowrap; z-index: 3; color: var(--ink); }
   .gx-tip-h { color: var(--muted); margin-bottom: 2px; }
   .gx-tip-r { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
   .gx-err { color: #ff8fa3; font-size: 14px; padding: 16px 0; }
@@ -102,12 +124,50 @@
   .gx details ul { color: var(--muted); padding-left: 1.2rem; margin: 8px 0 0; }
   .gx details li b { color: var(--ink); }
   @media (max-width: 600px) { .gx-hero { padding-bottom: 190px; } .gx-kpis { margin-top: -130px; } .gx-seg button { padding: 0 12px; } }
-  @media (prefers-reduced-motion: no-preference) { .gx-seg button { transition: background .2s ease; } }
+  @media (prefers-reduced-motion: no-preference) { .gx-seg button { transition: background .2s ease; } .gx-scene, .gx-cut, .gx-wm-w { transition: opacity .45s ease; } }
+  @media (prefers-reduced-motion: reduce) { .gx { transition: none; } }
 </style>
 
-<div class="gx" data-read lang="es">
+<div class="gx t-ambos" data-read lang="es">
   <header class="gx-band gx-hero" id="encabezado">
-    <svg class="gx-scene" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <svg class="gx-scene gx-scene-v" viewBox="0 0 1440 600" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gx-skyv" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b1620"/><stop offset=".42" stop-color="#25424f"/><stop offset=".66" stop-color="#7f6a47"/><stop offset=".82" stop-color="#e0a04e"/><stop offset=".93" stop-color="#f6d27a"/>
+        </linearGradient>
+        <radialGradient id="gx-hazev"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="600" fill="url(#gx-skyv)"/>
+      <circle cx="860" cy="440" r="250" fill="url(#gx-hazev)" opacity=".6"/>
+      <circle cx="860" cy="440" r="78" fill="#ffe2a0"/>
+      <path d="M0 430 C120 386 230 372 350 392 C470 410 580 362 720 368 C860 374 990 408 1120 396 C1250 386 1360 404 1440 410 L1440 600 L0 600 Z" fill="#5d5c4e" opacity=".75"/>
+      <g fill="#182124" transform="translate(250 0)">
+        <rect x="300" y="336" width="40" height="190"/><rect x="344" y="292" width="34" height="234"/><rect x="382" y="246" width="48" height="280"/><rect x="434" y="300" width="30" height="226"/>
+        <rect x="468" y="214" width="40" height="312"/><rect x="512" y="268" width="46" height="258"/><rect x="562" y="312" width="30" height="214"/><rect x="596" y="342" width="42" height="184"/>
+        <path d="M468 214 L488 190 L508 214 Z"/><rect x="486" y="170" width="4" height="22"/>
+      </g>
+      <path d="M1000 372 C1010 344 1050 344 1060 372 Z" fill="#182124"/><rect x="980" y="372" width="100" height="16" fill="#182124"/>
+      <g fill="#f6d27a" opacity=".55" transform="translate(250 0)">
+        <rect x="392" y="262" width="6" height="4"/><rect x="410" y="290" width="6" height="4"/><rect x="392" y="318" width="6" height="4"/><rect x="478" y="236" width="6" height="4"/>
+        <rect x="494" y="270" width="6" height="4"/><rect x="478" y="304" width="6" height="4"/><rect x="524" y="288" width="6" height="4"/><rect x="540" y="330" width="6" height="4"/><rect x="354" y="312" width="6" height="4"/>
+      </g>
+      <path d="M0 476 C150 446 262 454 384 474 C522 496 700 462 860 472 C1000 480 1200 462 1440 472 L1440 600 L0 600 Z" fill="#283330"/>
+      <g fill="#0f1517">
+        <path d="M0 500 C400 488 900 506 1440 514 L1440 530 C900 522 400 506 0 516 Z"/>
+        <rect x="90" y="512" width="14" height="88"/><rect x="330" y="506" width="14" height="94"/><rect x="570" y="503" width="14" height="97"/><rect x="810" y="508" width="14" height="92"/><rect x="1050" y="514" width="14" height="86"/><rect x="1290" y="520" width="14" height="80"/>
+      </g>
+      <rect y="556" width="1440" height="44" fill="#0b0f10"/>
+      <g fill="#0a0e0f">
+        <path d="M128 600 C126 480 132 360 142 250 L148 250 C140 360 136 480 140 600 Z"/>
+        <path d="M145 252 C120 236 96 238 80 252 C102 244 122 246 144 258 Z"/><path d="M145 252 C134 228 114 218 96 220 C116 228 132 240 143 258 Z"/>
+        <path d="M145 252 C160 230 182 222 202 226 C180 230 162 242 148 258 Z"/><path d="M145 252 C170 244 194 252 206 268 C188 258 168 254 148 258 Z"/>
+        <path d="M216 600 C214 500 220 400 228 300 L234 300 C226 400 222 500 226 600 Z"/>
+        <path d="M231 302 C210 288 190 290 176 302 C194 296 212 298 230 308 Z"/><path d="M231 302 C246 284 266 278 284 284 C264 288 248 296 234 308 Z"/><path d="M231 302 C252 296 272 304 282 318 C266 308 250 306 234 308 Z"/>
+        <path d="M770 600 C768 500 774 400 782 290 L788 290 C780 400 776 500 780 600 Z"/>
+        <path d="M785 292 C764 278 744 280 730 292 C748 286 766 288 784 298 Z"/><path d="M785 292 C800 274 820 268 838 274 C818 278 802 286 788 298 Z"/><path d="M785 292 C806 286 826 294 836 308 C820 298 804 296 788 298 Z"/>
+      </g>
+    </svg>
+    <svg class="gx-scene gx-scene-vi" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="gx-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#160a2b"/><stop offset=".38" stop-color="#36105a"/><stop offset=".62" stop-color="#9c1663"/><stop offset=".8" stop-color="#ff5a46"/><stop offset=".9" stop-color="#ffa64d"/>
@@ -144,14 +204,15 @@
         <path d="M13 332 C20 360 46 400 54 444 C34 402 18 372 8 340 Z"/>
       </g>
     </svg>
+    <svg class="gx-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="56" y1="0" x2="44" y2="100" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
     <div class="gx-in">
       <div class="gx-hero-txt">
         <p class="gx-kick">GTA V (2013) frente a GTA VI (2026) · corte 17 dic 2026 · USD de nov 2026</p>
         <h1>GTA VI vendió <b data-draw="ratio" data-source="ratio_dia1" class="dash-skeleton">—</b> veces más que GTA V en su primer día</h1>
         <p class="gx-lede">Aun así, la acción de Take-Two no le ganó al mercado en ninguno de los dos meses de lanzamiento. Y la semana de GTA VI, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</b>, su máximo en dos años.</p>
         <div class="gx-chips" aria-hidden="true">
-          <span><i class="gx-dot gx-dot-v"></i>GTA V · 17 sep 2013</span>
-          <span><i class="gx-dot gx-dot-vi"></i>GTA VI · 19 nov 2026</span>
+          <span class="gx-wm-w v"><b class="gx-wm gx-wm-v">GTA V</b>Los Santos · 17 sep 2013</span>
+          <span class="gx-wm-w vi"><b class="gx-wm gx-wm-vi">GTA VI</b>Vice City · 19 nov 2026</span>
         </div>
         <div class="gx-ctl" id="control-juego">
           <span class="gx-ctl-l" id="lbl-juego">Ver en los gráficos</span>
@@ -282,7 +343,7 @@
         <li><b>Fuentes:</b> Yahoo Finance (precios), Google Trends (búsquedas), FRED/BLS (CPI), comunicados de Take-Two ante la SEC (GTA V) y prensa que cita a Take-Two (GTA VI, pendiente de verificar en el 8-K).</li>
         <li><b>Reconciliación:</b> cada cifra se calculó por SQL, pandas y este tablero; 44 de 46 comparaciones coinciden exactamente y las otras dos están explicadas.</li>
         <li><b>Límites:</b> son dos casos; el precio de TTWO depende de más cosas que GTA; Google Trends es relativo; las encuestas miden intención; GTA VI lleva menos de un mes en el mercado.</li>
-        <li><b>Estilo visual:</b> inspirado en el ambiente de Vice City; no usa logotipos, arte ni marcas de Rockstar Games o Take-Two.</li>
+        <li><b>Estilo visual:</b> cada juego tiene su ambiente (Los Santos para GTA V, Vice City para GTA VI), dibujado para este tablero; no usa logotipos, arte ni marcas de Rockstar Games o Take-Two.</li>
       </ul>
     </details>
   </div>
@@ -377,7 +438,7 @@
             if (s.op < 1) return;
             const p = s.points.reduce((a, b) => (Math.abs(b.x - xv) < Math.abs(a.x - xv) ? b : a));
             if (Math.abs(p.x - xv) > o.snap) return;
-            dot.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 5).style("fill", s.color).style("stroke", "#160a2b").attr("stroke-width", 2);
+            dot.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 5).style("fill", s.color).style("stroke", "var(--bg)").attr("stroke-width", 2);
             rows.push([s.color, s.name + (p.label ? " · " + p.label : ""), o.fmt(p.y)]);
           });
           if (rows.length) tp.show(px, py, o.head(Math.round(xv)), rows); else tp.hide();
@@ -393,7 +454,7 @@
       const x1 = d3.scaleBand().domain(groups.map((g) => g.name)).range([0, x0.bandwidth()]).padding(0.1);
       const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", o.aria);
       const pat = svg.append("defs").append("pattern").attr("id", "gx-hatch-" + o.id).attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-      pat.append("rect").attr("width", 6).attr("height", 6).style("fill", "#211040");
+      pat.append("rect").attr("width", 6).attr("height", 6).style("fill", "var(--panel)");
       pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke-width", 2.6).style("stroke", "var(--vi)");
       if (o.sel) svg.append("rect").attr("x", x0(o.sel) - 6).attr("y", m.t - 18).attr("width", x0.bandwidth() + 12).attr("height", H - m.t - m.b + 18).attr("rx", 8).style("fill", "var(--gold)").attr("opacity", 0.12);
       svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.tick).tickSize(-(W - m.l - m.r))).call((g) => g.select(".domain").remove());
@@ -477,6 +538,7 @@
     const DEP = { juego: ["g-exceso", "g-trayectoria", "g-ingresos", "g-cis", "g-interes", "v-detalle"], vent: ["v-detalle", "g-exceso", "g-trayectoria"], esc: ["esc-nombre", "kpi-proy", "g-ingresos", "ing-otro"] };
     window.GXset = (k, v) => {
       GXS[k] = v;
+      if (k === "juego") document.querySelectorAll(".gx").forEach((g) => { g.classList.remove("t-ambos", "t-v", "t-vi"); g.classList.add(v === "GTA V" ? "t-v" : v === "GTA VI" ? "t-vi" : "t-ambos"); });
       document.querySelectorAll(`[data-ctl="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === v)));
       (DEP[k] || []).forEach((n) => dash.draw(n));
     };
