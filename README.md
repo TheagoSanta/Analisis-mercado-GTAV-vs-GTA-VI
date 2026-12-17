@@ -37,6 +37,7 @@ proyecto-gta/
 │   └── limpios/             ← base limpia, filas en revisión y bitácora (salen del cuaderno 01)
 ├── sql/                     ← carga a SQLite y 2 consultas comentadas (E3)
 ├── notebooks/
+│   ├── 00_visualizador_colab.ipynb       ← ejecuta todo en Colab y muestra resultados
 │   ├── 01_limpieza.ipynb                 ← E4
 │   ├── 02_indicadores_y_graficos.ipynb   ← E5 y archivos del tablero
 │   └── 03_reconciliacion.ipynb           ← E7
@@ -62,7 +63,10 @@ proyecto-gta/
 | E10 Defensa | `docs/E10_defensa.md` (se completa en E10) |
 
 ## 4 · Cómo reproducirlo
-**En Google Colab (recomendado)**
+**En Google Colab (recomendado, un solo cuaderno)**
+Abre `notebooks/00_visualizador_colab.ipynb` desde Drive → *Entorno de ejecución → Ejecutar todo*. Ejecuta 01 → 02 → 03 sobre la carpeta `Entregable GTAVI` de tu Drive y muestra controles, indicadores, gráficos y reconciliación.
+
+**En Google Colab (paso a paso)**
 1. Sube la carpeta del proyecto a tu Drive (o sube `proyecto-gta.zip` a `/content`).
 2. Abre `notebooks/01_limpieza.ipynb` → *Entorno de ejecución → Ejecutar todo*. Si pide permiso para montar Drive, acéptalo.
 3. Repite con `02_indicadores_y_graficos.ipynb` y luego `03_reconciliacion.ipynb`, en ese orden.
