@@ -40,7 +40,21 @@
   .gx-wm-v { color: #fff; background: #000; border: 3px solid #fff; box-shadow: 4px 4px 0 var(--v); text-shadow: none; }
   .gx-wm-vi { background: linear-gradient(100deg, #ff3d8b, #ff7a3d 55%, #ffc24a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; padding-left: 0; font-size: 28px; }
   .gx-chips .gx-wm-w { display: inline-flex; align-items: center; gap: 10px; }
-  .t-v .gx-wm-w.vi, .t-vi .gx-wm-w.v { opacity: .4; }
+  .t-v .x-vi, .t-v .x-ambos, .t-v .s-vi, .t-vi .x-v, .t-vi .x-ambos, .t-vi .s-v, .t-ambos .x-v, .t-ambos .x-vi { display: none !important; }
+  .gx-kpis .gx-kpi.x-v { border-top-color: var(--v); } .gx-kpis .gx-kpi.x-vi { border-top-color: var(--vi); }
+  .gx-fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; }
+  .gx-ficha { border-top: 4px solid var(--v); }
+  .gx-ficha#ficha-vi { border-top-color: var(--vi); }
+  .gx-ficha h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .gx-ficha h3 span { color: var(--muted); font-size: 16px; }
+  .gx-ficha .gx-wm { font-size: 26px; }
+  .gx-ficha dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); margin: 0; }
+  .gx-ficha dt, .gx-ficha dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+  .gx-ficha dt { color: var(--muted); font-size: 14px; padding-right: 12px; }
+  .gx-ficha dd b { font-family: var(--disp); font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .gx-ficha#ficha-v dd b { color: var(--v); } .gx-ficha#ficha-vi dd b { color: var(--vi); }
+  .gx-q { color: var(--muted); font-size: 14px; }
+  .gx h1 b[data-draw="fv"] { white-space: nowrap; }
   .gx-hero-txt { max-width: 640px; text-shadow: 0 2px 18px rgba(22,10,43,.85); }
   .gx-kick { font-family: var(--cond); font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 10px; }
   .gx h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.02; margin: 0 0 16px; letter-spacing: .005em; }
@@ -207,12 +221,18 @@
     <svg class="gx-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="56" y1="0" x2="44" y2="100" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
     <div class="gx-in">
       <div class="gx-hero-txt">
-        <p class="gx-kick">GTA V (2013) frente a GTA VI (2026) · corte 17 dic 2026 · USD de nov 2026</p>
-        <h1>GTA VI vendió <b data-draw="ratio" data-source="ratio_dia1" class="dash-skeleton">—</b> veces más que GTA V en su primer día</h1>
-        <p class="gx-lede">Aun así, la acción de Take-Two no le ganó al mercado en ninguno de los dos meses de lanzamiento. Y la semana de GTA VI, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</b>, su máximo en dos años.</p>
+        <p class="gx-kick x-ambos">GTA V (2013) frente a GTA VI (2026) · corte 17 dic 2026 · USD de nov 2026</p>
+        <p class="gx-kick x-v">Los Santos · lanzado el 17 sep 2013 · dinero en USD de nov 2026</p>
+        <p class="gx-kick x-vi">Vice City · lanzado el 19 nov 2026 · corte 17 dic 2026</p>
+        <h1 class="x-ambos">GTA VI vendió <b data-draw="ratio" data-source="ratio_dia1" class="dash-skeleton">—</b> veces más que GTA V en su primer día</h1>
+        <h1 class="x-v">GTA V vendió <b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01" data-fmt="musd">—</b> de dólares de hoy en su primer día</h1>
+        <h1 class="x-vi">GTA VI vendió <b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" data-fmt="musd">—</b> de dólares en su primer día</h1>
+        <p class="gx-lede x-ambos">Aun así, la acción de Take-Two no le ganó al mercado en ninguno de los dos meses de lanzamiento. Y la semana de GTA VI, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</b>, su máximo en dos años.</p>
+        <p class="gx-lede x-v">Récord de su época: <b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V02" data-fmt="musd">—</b> de hoy en 3 días y <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V05" data-fmt="mill">—</b> de copias a los 8 meses. Aun así, la acción de Take-Two quedó <b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b> frente al mercado en su mes de lanzamiento.</p>
+        <p class="gx-lede x-vi">Antes de salir ya llevaba <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=VI02" data-fmt="mill">—</b> de copias en preventa. Su semana de lanzamiento, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b>, y la acción de Take-Two quedó <b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b> frente al mercado en su primer mes.</p>
         <div class="gx-chips" aria-hidden="true">
-          <span class="gx-wm-w v"><b class="gx-wm gx-wm-v">GTA V</b>Los Santos · 17 sep 2013</span>
-          <span class="gx-wm-w vi"><b class="gx-wm gx-wm-vi">GTA VI</b>Vice City · 19 nov 2026</span>
+          <span class="gx-wm-w s-v"><b class="gx-wm gx-wm-v">GTA V</b>Los Santos · 17 sep 2013</span>
+          <span class="gx-wm-w s-vi"><b class="gx-wm gx-wm-vi">GTA VI</b>Vice City · 19 nov 2026</span>
         </div>
         <div class="gx-ctl" id="control-juego">
           <span class="gx-ctl-l" id="lbl-juego">Ver en los gráficos</span>
@@ -228,32 +248,113 @@
 
   <div class="gx-band" style="padding-top:0">
     <section class="gx-in gx-kpis" id="cifras-clave">
-      <div class="gx-card gx-kpi" id="kpi-dia1" data-embeddable>
+      <div class="gx-card gx-kpi x-ambos" id="kpi-dia1" data-embeddable>
         <p class="gx-kpi-l">Ingresos del primer día · GTA VI</p>
         <p class="gx-kpi-n"><span data-draw="kpi-vi01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" class="dash-skeleton">—</span></p>
         <p class="gx-kpi-s">GTA V: <b data-draw="kpi-v01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01">—</b> en dólares de hoy. La cifra de GTA VI viene de prensa que cita a Take-Two.</p>
       </div>
-      <div class="gx-card gx-kpi" id="kpi-proyeccion" data-embeddable>
+      <div class="gx-card gx-kpi x-ambos" id="kpi-proyeccion" data-embeddable>
         <p class="gx-kpi-l">Ingresos a 6 meses · GTA VI · escenario <span data-draw="esc-nombre">—</span></p>
         <p class="gx-kpi-n" data-draw="kpi-proy" data-source="proyeccion">—</p>
         <p class="gx-kpi-s">GTA V real: <b data-draw="kpi-v6m" data-source="proyeccion" data-field="seis_meses_musd" data-where="juego=GTA V">—</b>. Es un escenario con la curva de GTA V, no una predicción.</p>
       </div>
-      <div class="gx-card gx-kpi" id="kpi-ausentismo" data-embeddable>
+      <div class="gx-card gx-kpi x-ambos" id="kpi-ausentismo" data-embeddable>
         <p class="gx-kpi-l">"call in sick" en EE. UU. · semana del lanzamiento de GTA VI</p>
         <p class="gx-kpi-n"><span data-draw="kpi-cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</span></p>
         <p class="gx-kpi-s">Frente a las 8 semanas previas. Frente a la misma semana de 2025: <b data-draw="kpi-cis-yoy" data-source="ausentismo" data-field="var_vs_anio_anterior_pct" data-where="juego=GTA VI&amp;termino=call in sick">—</b>. GTA V: <b data-draw="kpi-cis-v" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick">—</b>.</p>
       </div>
-      <div class="gx-card gx-kpi" id="kpi-mercado" data-embeddable>
+      <div class="gx-card gx-kpi x-ambos" id="kpi-mercado" data-embeddable>
         <p class="gx-kpi-l">TTWO frente al S&amp;P 500 · mes de lanzamiento de GTA VI</p>
         <p class="gx-kpi-n"><span data-draw="kpi-ex-vi" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" class="dash-skeleton">—</span></p>
         <p class="gx-kpi-s">En puntos porcentuales. GTA V: <b data-draw="kpi-ex-v" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento">—</b>. El volumen negociado se multiplicó por <b data-draw="kpi-vol-v" data-source="volumen" data-field="veces" data-where="juego=GTA V">—</b> y <b data-draw="kpi-vol-vi" data-source="volumen" data-field="veces" data-where="juego=GTA VI">—</b>.</p>
       </div>
+      <div class="gx-card gx-kpi x-v" id="kpi-v-dia1" data-embeddable>
+        <p class="gx-kpi-l">Ingresos del primer día · USD de hoy</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01" data-fmt="musd">—</b></p>
+        <p class="gx-kpi-s"><b data-draw="fv" data-source="ingresos" data-field="valor_nominal_musd" data-where="id_hito=V01" data-fmt="musd">—</b> en dólares de 2013. Estimación de Take-Two, sin Japón ni Brasil.</p>
+      </div>
+      <div class="gx-card gx-kpi x-v" id="kpi-v-copias" data-embeddable>
+        <p class="gx-kpi-l">Copias vendidas a los 8 meses</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V05" data-fmt="mill">—</b></p>
+        <p class="gx-kpi-s">Ya eran <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V03" data-fmt="mill">—</b> a los 42 días. Copias enviadas a tiendas (sell-in).</p>
+      </div>
+      <div class="gx-card gx-kpi x-v" id="kpi-v-precio" data-embeddable>
+        <p class="gx-kpi-l">Precio de lanzamiento · edición estándar</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA V" data-fmt="usd">—</b></p>
+        <p class="gx-kpi-s">Equivale a <b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nov2026" data-where="juego=GTA V" data-fmt="usd">—</b> de hoy. PS3 y Xbox 360.</p>
+      </div>
+      <div class="gx-card gx-kpi x-v" id="kpi-v-mercado" data-embeddable>
+        <p class="gx-kpi-l">TTWO frente al S&amp;P 500 · mes de lanzamiento</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></p>
+        <p class="gx-kpi-s">En puntos porcentuales. El volumen negociado se multiplicó por <b data-draw="fv" data-source="volumen" data-field="veces" data-where="juego=GTA V" data-fmt="x">—</b> la semana del lanzamiento.</p>
+      </div>
+      <div class="gx-card gx-kpi x-vi" id="kpi-vi-dia1" data-embeddable>
+        <p class="gx-kpi-l">Ingresos del primer día</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" data-fmt="musd">—</b></p>
+        <p class="gx-kpi-s">Estimación de Take-Two leída en prensa; pendiente de verificar en el 8-K.</p>
+      </div>
+      <div class="gx-card gx-kpi x-vi" id="kpi-vi-copias" data-embeddable>
+        <p class="gx-kpi-l">Copias vendidas en preventa</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=VI02" data-fmt="mill">—</b></p>
+        <p class="gx-kpi-s">Antes del lanzamiento, según Take-Two citado por prensa.</p>
+      </div>
+      <div class="gx-card gx-kpi x-vi" id="kpi-vi-precio" data-embeddable>
+        <p class="gx-kpi-l">Precio de lanzamiento · edición estándar</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA VI" data-fmt="usd">—</b></p>
+        <p class="gx-kpi-s">PS5 y Xbox Series X|S. La Ultimate Edition cuesta 99,99 USD.</p>
+      </div>
+      <div class="gx-card gx-kpi x-vi" id="kpi-vi-cis" data-embeddable>
+        <p class="gx-kpi-l">"call in sick" en EE. UU. · semana del lanzamiento</p>
+        <p class="gx-kpi-n"><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b></p>
+        <p class="gx-kpi-s">Frente a las 8 semanas previas; <b data-draw="fv" data-source="ausentismo" data-field="var_vs_anio_anterior_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> frente a la misma semana de 2025.</p>
+      </div>
     </section>
   </div>
 
-  <section class="gx-band gx-sec" id="mercado">
+  <section class="gx-band gx-sec" id="ficha">
     <div class="gx-in">
-      <h2>Mercado: la bolsa no premia el <em>mes</em> del lanzamiento</h2>
+      <h2 class="x-ambos">Ficha de cada juego, <em>lado a lado</em></h2>
+      <h2 class="x-v">Ficha de <em>GTA V</em></h2>
+      <h2 class="x-vi">Ficha de <em>GTA VI</em></h2>
+      <p class="gx-sec-p">Dinero en USD de noviembre de 2026 salvo el precio, que se muestra en dólares de su época. Copias e ingresos son cifras publicadas por Take-Two.<span class="s-vi"> El ingreso del primer día de GTA VI está pendiente de verificar en su informe oficial.</span></p>
+      <div class="gx-fichas">
+      <div class="gx-card gx-ficha s-v" id="ficha-v" data-embeddable>
+        <h3><b class="gx-wm gx-wm-v">GTA V</b><span>Los Santos · 2013</span></h3>
+        <dl>
+          <dt>Lanzamiento</dt><dd>17 sep 2013 · PS3 y Xbox 360</dd>
+          <dt>Precio estándar</dt><dd><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA V" data-fmt="usd">—</b> <span class="gx-q">· <b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nov2026" data-where="juego=GTA V" data-fmt="usd">—</b> de hoy</span></dd>
+          <dt>Ingresos día 1</dt><dd><b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01" data-fmt="musd">—</b> <span class="gx-q">USD de hoy</span></dd>
+          <dt>Ingresos 3 días</dt><dd><b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V02" data-fmt="musd">—</b> <span class="gx-q">USD de hoy</span></dd>
+          <dt>Copias</dt><dd><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V05" data-fmt="mill">—</b> <span class="gx-q">a los 240 días · <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V03" data-fmt="mill">—</b> a los 42</span></dd>
+          <dt>Ingresos a 6 meses</dt><dd><b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="juego=GTA V" data-fmt="musd">—</b> <span class="gx-q">real / estimado</span></dd>
+          <dt>Interés en su mes</dt><dd><b data-draw="fv" data-source="interes_ventanas" data-field="interes_promedio" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="n0">—</b> <span class="gx-q">de 100 (Google Trends)</span></dd>
+          <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
+          <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
+        </dl>
+      </div>
+      <div class="gx-card gx-ficha s-vi" id="ficha-vi" data-embeddable>
+        <h3><b class="gx-wm gx-wm-vi">GTA VI</b><span>Vice City · 2026</span></h3>
+        <dl>
+          <dt>Lanzamiento</dt><dd>19 nov 2026 · PS5 y Xbox Series X|S</dd>
+          <dt>Precio estándar</dt><dd><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA VI" data-fmt="usd">—</b> <span class="gx-q">· Ultimate: 99,99 USD</span></dd>
+          <dt>Ingresos día 1</dt><dd><b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" data-fmt="musd">—</b> <span class="gx-q">USD · por verificar en el 8-K</span></dd>
+          <dt>Ingresos 3 días</dt><dd><span class="gx-q">Sin cifra publicada</span></dd>
+          <dt>Copias</dt><dd><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=VI02" data-fmt="mill">—</b> <span class="gx-q">en preventa</span></dd>
+          <dt>Ingresos a 6 meses</dt><dd><b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario conservador" data-fmt="musd">—</b> <span class="gx-q">a</span> <b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario base" data-fmt="musd">—</b> <span class="gx-q">escenarios</span></dd>
+          <dt>Interés en su mes</dt><dd><b data-draw="fv" data-source="interes_ventanas" data-field="interes_promedio" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="n0">—</b> <span class="gx-q">de 100 (Google Trends)</span></dd>
+          <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
+          <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
+        </dl>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gx-band gx-sec gx-alt" id="mercado">
+    <div class="gx-in">
+      <h2 class="x-ambos">Mercado: la bolsa no premia el <em>mes</em> del lanzamiento</h2>
+      <h2 class="x-v">Mercado: TTWO ganó <em>antes y después</em>, no en el mes</h2>
+      <h2 class="x-vi">Mercado: TTWO quedó <em>por debajo</em> del mercado todo el año previo</h2>
       <p class="gx-sec-p">Retorno de la acción de Take-Two (TTWO) menos el retorno del S&amp;P 500. Positivo significa que la acción le ganó al mercado. Elige un periodo, o toca una barra, para ver su detalle.</p>
       <div class="gx-bar">
         <div class="gx-ctl" id="control-periodo">
@@ -271,7 +372,7 @@
       <div class="gx-grid2">
         <div class="gx-card" id="grafico-exceso" data-embeddable>
           <h3>Retorno de TTWO por encima del mercado</h3>
-          <p class="gx-note">Puntos porcentuales por periodo. GTA VI aún no tiene "6 meses después".</p>
+          <p class="gx-note">Puntos porcentuales por periodo.<span class="s-vi"> GTA VI aún no tiene "6 meses después".</span></p>
           <div class="gx-chart" data-draw="g-exceso" data-source="retornos"></div>
         </div>
         <div class="gx-card" id="grafico-trayectoria" data-embeddable>
@@ -283,14 +384,18 @@
     </div>
   </section>
 
-  <section class="gx-band gx-sec gx-alt" id="ingresos">
+  <section class="gx-band gx-sec" id="ingresos">
     <div class="gx-in">
-      <h2>Ingresos: GTA VI es <em>3 veces</em> GTA V, no 5</h2>
-      <p class="gx-sec-p">Miles de millones de USD de noviembre de 2026. El día 1 de ambos lo estimó Take-Two. El mes 1 y los 6 meses de GTA VI son escenarios con las proporciones reales de GTA V; el conservador supone que la preventa ya capturó casi toda la demanda inicial.</p>
+      <h2 class="x-ambos">Ingresos: GTA VI es <em>3 veces</em> GTA V, no 5</h2>
+      <h2 class="x-v">Ingresos: de <em>1.148 M</em> el primer día a 2.816 M a los 6 meses</h2>
+      <h2 class="x-vi">Ingresos: <em>3.790 M</em> el primer día; a 6 meses, un escenario</h2>
+      <p class="gx-sec-p x-v">Miles de millones de USD de noviembre de 2026. El día 1 lo estimó Take-Two; el mes 1 y los 6 meses salen de las copias reportadas × 59,99 USD.</p>
+      <p class="gx-sec-p x-vi">Miles de millones de USD de noviembre de 2026. El día 1 lo estimó Take-Two. El mes 1 y los 6 meses son escenarios, no predicciones: aplican la curva de ventas de un megalanzamiento anterior. El conservador supone que la preventa ya capturó casi toda la demanda inicial.</p>
+      <p class="gx-sec-p x-ambos">Miles de millones de USD de noviembre de 2026. El día 1 de ambos lo estimó Take-Two. El mes 1 y los 6 meses de GTA VI son escenarios con las proporciones reales de GTA V; el conservador supone que la preventa ya capturó casi toda la demanda inicial.</p>
       <div class="gx-card" id="grafico-ingresos" data-embeddable>
         <div class="gx-bar">
-          <h3>Ingresos acumulados: GTA V real frente a GTA VI</h3>
-          <div class="gx-ctl" id="control-escenario">
+          <h3 class="x-ambos">Ingresos acumulados: GTA V real frente a GTA VI</h3><h3 class="x-v">Ingresos acumulados de GTA V</h3><h3 class="x-vi">Ingresos acumulados de GTA VI</h3>
+          <div class="gx-ctl s-vi" id="control-escenario">
             <span class="gx-ctl-l" id="lbl-esc">Escenario de GTA VI</span>
             <div class="gx-seg" role="group" aria-labelledby="lbl-esc">
               <button type="button" id="e-cons" data-ctl="esc" data-val="conservador" aria-pressed="true">Conservador</button>
@@ -299,14 +404,16 @@
           </div>
         </div>
         <div class="gx-chart" data-draw="g-ingresos" data-source="proyeccion"></div>
-        <p class="gx-small" data-draw="ing-otro" data-source="proyeccion">—</p>
+        <p class="gx-small s-vi" data-draw="ing-otro" data-source="proyeccion">—</p>
       </div>
     </div>
   </section>
 
-  <section class="gx-band gx-sec" id="sociedad">
+  <section class="gx-band gx-sec gx-alt" id="sociedad">
     <div class="gx-in">
-      <h2>Sociedad: más expectativa y un pico de <em>"call in sick"</em></h2>
+      <h2 class="x-ambos">Sociedad: más expectativa y un pico de <em>"call in sick"</em></h2>
+      <h2 class="x-v">Sociedad: <em>sin pico</em> de "call in sick" la semana de GTA V</h2>
+      <h2 class="x-vi">Sociedad: el máximo de <em>"call in sick"</em> en dos años</h2>
       <p class="gx-sec-p">Interés de búsqueda de Google Trends (0–100, relativo al máximo de cada consulta). No cuenta personas: muestra hacia dónde se movió la atención. Una búsqueda no es una falta al trabajo.</p>
       <div class="gx-grid2">
         <div class="gx-card" id="grafico-call-in-sick" data-embeddable>
@@ -315,14 +422,14 @@
           <div class="gx-chart" data-draw="g-cis" data-source="serie_cis"></div>
         </div>
         <div class="gx-card" id="grafico-interes" data-embeddable>
-          <h3>Interés global por cada juego, por mes</h3>
-          <p class="gx-note">"GTA 5" y "GTA 6" consultados juntos: comparten escala. Mes 0 = mes del lanzamiento.</p>
+          <h3>Interés global por el juego, por mes</h3>
+          <p class="gx-note">Mes 0 = mes del lanzamiento.<span class="x-ambos"> "GTA 5" y "GTA 6" consultados juntos: comparten escala.</span></p>
           <div class="gx-chart" data-draw="g-interes" data-source="serie_interes"></div>
         </div>
       </div>
-      <div class="gx-card" id="tabla-encuestas" data-embeddable style="margin-top:14px">
+      <div class="gx-card s-vi" id="tabla-encuestas" data-embeddable style="margin-top:14px">
         <h3>Encuestas de intención en EE. UU., antes del lanzamiento de GTA VI</h3>
-        <p class="gx-note">Miden lo que la gente dijo que haría, no ausencias reales. Para GTA V no hay una encuesta comparable.</p>
+        <p class="gx-note">Miden lo que la gente dijo que haría, no ausencias reales.<span class="x-ambos"> Para GTA V no hay una encuesta comparable.</span></p>
         <div class="gx-tw">
           <table class="gx-table" data-source="evidencia" data-row-key="id_evidencia">
             <thead><tr><th data-field="id_evidencia">Id</th><th data-field="descripcion">Qué mide</th><th class="num" data-field="porcentaje">%</th><th class="num" data-field="tamano_muestra">Muestra</th><th data-field="tipo_evidencia">Tipo</th></tr></thead>
@@ -360,10 +467,13 @@
       musd: (v) => loc.format(",.0f")(v) + " M",
       bn: (v) => loc.format(",.1f")(v / 1000) + " mil M",
       x: (v) => loc.format(",.1f")(v) + "×",
+      mill: (v) => loc.format(",.1f")(v) + " M",
+      usd: (v) => loc.format(",.2f")(v) + " USD",
     };
     const num = (v) => (v === null || v === undefined || v === "" ? NaN : +v);
     const col = { "GTA V": "var(--v)", "GTA VI": "var(--vi)" };
-    const op = (j) => (GXS.juego === "ambos" || GXS.juego === j ? 1 : 0.16);
+    const op = () => 1;
+    const games = () => (GXS.juego === "ambos" ? ["GTA V", "GTA VI"] : [GXS.juego]);
     const okAll = (...ids) => ids.every((id) => dash.data(id).status === "ok");
     const anyErr = (...ids) => ids.some((id) => dash.data(id).status === "error");
     function row(id, pred) { const d = dash.data(id); return d.status === "ok" ? d.data.find(pred) : null; }
@@ -477,7 +587,7 @@
           .on("click", () => o.onPick && o.onPick(c.key));
       }));
     }
-    return { f, num, col, op, okAll, anyErr, row, setText, mark, placeholder, lineChart, groupedBars };
+    return { f, num, col, op, games, okAll, anyErr, row, setText, mark, placeholder, lineChart, groupedBars };
   })();
 </script>
 
@@ -492,7 +602,21 @@
     },
   });
 
+  dash.calc("copias", {
+    title: "Copias vendidas, en millones",
+    description: "Hitos de unidades de Take-Two divididos entre un millón.",
+    inputs: ["hitos"],
+    fn: (hitos) => hitos.filter((r) => r.metrica === "unidades").map((r) => ({ id_hito: r.id_hito, juego: r.juego, dias: +r.dias_desde_lanzamiento, millones: +r.valor_nominal / 1e6 })),
+  });
+
   const { f, num, setText, mark } = GX;
+  // Cifra genérica: lee fuente, columna y fila de los atributos del propio elemento
+  dash.draw("fv", (el) => {
+    const w = Object.fromEntries((el.dataset.where || "").split("&").map((kv) => kv.split("=")));
+    const d = dash.data(el.dataset.source);
+    const r = d.status === "ok" && Array.isArray(d.data) ? d.data.find((x) => Object.entries(w).every(([k, v]) => String(x[k]) === v)) : null;
+    el.textContent = r ? f[el.dataset.fmt](num(r[el.dataset.field])) : "—";
+  });
   const is = (j, k, val) => (r) => r.juego === j && r[k] === val;
   const ESC = { conservador: "Escenario conservador", base: "Escenario base" };
 
@@ -547,7 +671,7 @@
     dash.draw("v-detalle", (el) => {
       if (!okAll("retornos")) return placeholder(el, ["retornos"]);
       const rows = dash.data("retornos").data, k = GXS.vent;
-      el.replaceChildren(...["GTA V", "GTA VI"].map((j) => {
+      el.replaceChildren(...GX.games().map((j) => {
         const c = document.createElement("div"); c.className = "gx-det-c" + (j === "GTA VI" ? " vi" : "") + (op(j) < 1 ? " dim" : "");
         const h = document.createElement("p"); h.className = "gx-det-h"; h.textContent = j + " · " + VENT.find((v) => v[0] === k)[1]; c.appendChild(h);
         const fr = FECHAS[j][k], r = rows.find((r) => r.juego === j && r.ventana === k);
@@ -570,7 +694,7 @@
       const rows = dash.data("retornos").data;
       const narrow = el.clientWidth < 760;
       const cats = VENT.map(([k, l]) => ({ key: k, label: narrow ? corto[k] : l }));
-      const groups = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j), values: Object.fromEntries(VENT.map(([k]) => {
+      const groups = GX.games().map((j) => ({ name: j, color: col[j], op: op(j), values: Object.fromEntries(VENT.map(([k]) => {
         const r = rows.find((r) => r.juego === j && r.ventana === k); return [k, r ? num(r.exceso_pp) : NaN];
       })) }));
       groupedBars(el, cats, groups, { id: "ex", sel: GXS.vent, onPick: (k) => GXset("vent", k), aria: "Barras agrupadas del retorno de TTWO menos el S&P 500 por periodo, para GTA V y GTA VI",
@@ -580,9 +704,9 @@
     dash.draw("g-trayectoria", (el) => {
       if (!okAll("ttwo")) return placeholder(el, ["ttwo"]);
       const rows = dash.data("ttwo").data, k = GXS.vent;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
+      const series = GX.games().map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.dias_desde_lanzamiento), y: num(r.indice_base100), label: r.fecha })).sort((a, b) => a.x - b.x) }));
-      const rng = ["GTA V", "GTA VI"].filter((j) => FECHAS[j][k] && op(j) === 1).flatMap((j) => FECHAS[j][k].map((s) => dias(j, s)));
+      const rng = GX.games().filter((j) => FECHAS[j][k]).flatMap((j) => FECHAS[j][k].map((s) => dias(j, s)));
       lineChart(el, series, { aria: "Líneas del índice de precio de TTWO por días desde el lanzamiento para GTA V y GTA VI", xLabel: "Días desde el lanzamiento",
         y0: 40, ref: 100, snap: 6, fmt: f.n1, band: rng.length ? [d3.min(rng), d3.max(rng)] : null, head: (d) => (d >= 0 ? "Día +" : "Día ") + d });
     });
@@ -596,9 +720,10 @@
       const groups = [
         { name: "GTA V · real / estimado", color: col["GTA V"], op: op("GTA V"), r: pick("Real / estimado") },
         { name: "GTA VI · escenario " + GXS.esc, color: col["GTA VI"], op: op("GTA VI"), hatch: cons, r: pick(cons ? "Escenario conservador" : "Escenario base") },
-      ].map((g) => ({ ...g, values: Object.fromEntries(cats.map((c) => [c.key, g.r ? num(g.r[c.key]) : NaN])) }));
+      ].filter((g) => GX.games().includes(g.name.startsWith("GTA VI") ? "GTA VI" : "GTA V"))
+       .map((g) => ({ ...g, values: Object.fromEntries(cats.map((c) => [c.key, g.r ? num(g.r[c.key]) : NaN])) }));
       groupedBars(el, cats, groups, { id: "ing", aria: "Barras de ingresos acumulados en el día 1, mes 1 y 6 meses: GTA V real y el escenario elegido de GTA VI",
-        tick: (v) => f.n0(v / 1000), label: (v) => f.n1(v / 1000), fmt: f.musd });
+        tick: (v) => f.n1(v / 1000), label: (v) => f.n1(v / 1000), fmt: f.musd });
     });
 
     dash.draw("ing-otro", (el) => {
@@ -613,7 +738,7 @@
     dash.draw("g-cis", (el) => {
       if (!okAll("serie_cis")) return placeholder(el, ["serie_cis"]);
       const rows = dash.data("serie_cis").data;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
+      const series = GX.games().map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.semanas_desde_lanzamiento), y: num(r.interes), label: "sem. del " + r.semana })).sort((a, b) => a.x - b.x) }));
       lineChart(el, series, { aria: "Líneas del interés semanal en call in sick en EE. UU. para GTA V y GTA VI, de 26 semanas antes a 4 después", xLabel: "Semanas desde el lanzamiento",
         y0: 0, snap: 0.5, fmt: f.n0, head: (d) => (d === 0 ? "Semana del lanzamiento" : (d > 0 ? "Semana +" : "Semana ") + d) });
@@ -622,7 +747,7 @@
     dash.draw("g-interes", (el) => {
       if (!okAll("serie_interes")) return placeholder(el, ["serie_interes"]);
       const rows = dash.data("serie_interes").data;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
+      const series = GX.games().map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.meses_desde_lanzamiento), y: num(r.interes), label: r.mes })).sort((a, b) => a.x - b.x) }));
       lineChart(el, series, { aria: "Líneas del interés global mensual por GTA 5 y GTA 6, de 24 meses antes a 6 después de cada lanzamiento", xLabel: "Meses desde el lanzamiento",
         y0: 0, snap: 0.5, fmt: f.n0, head: (d) => (d === 0 ? "Mes del lanzamiento" : (d > 0 ? "Mes +" : "Mes ") + d) });

@@ -24,6 +24,7 @@ No es un modelo predictivo: el objetivo son conclusiones claras, con sus límite
 | `cpi` | FRED / BLS, CPI-U sin ajuste estacional (CPIAUCNS) | 1913 – nov 2026 | 1.367 |
 | `hitos_ventas` | Comunicados de Take-Two en la SEC y prensa que los cita | 2013 y 2026 | 8 |
 | `evidencia_ausentismo` | Encuestas publicadas (BambooHR, GameSquare, IGN, Opinium) | 2013 y 2026 | 9 |
+| `precios_juegos` | Precio de la edición estándar al lanzamiento (Game Informer para GTA VI; tienda de PlayStation citada por prensa para GTA V) | 2013 y 2026 | 2 |
 
 Cada fila de `hitos_ventas` y `evidencia_ausentismo` trae su `fuente_url`. El diccionario de datos completo (27 campos) está en `docs/E2_ficha_alcance.md`.
 
