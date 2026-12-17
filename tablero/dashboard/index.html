@@ -255,19 +255,43 @@
   .t-ambos .gx-sec h2 em { text-shadow: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
 
   /* ===== Ambos: degradado de los dos juegos + mapas, sin personajes ===== */
-  .gx-map { display: none; }
+  .gx-bgl .gx-map { display: none; }
   .t-ambos .gx-bgl-v, .t-ambos .gx-bgl-vi { display: none; }
   .t-ambos .gx-bgl { isolation: isolate; background:
       radial-gradient(60% 80% at 8% 20%, rgba(126,217,87,.30), rgba(126,217,87,0) 70%),
       radial-gradient(60% 80% at 92% 80%, rgba(255,61,139,.34), rgba(255,61,139,0) 70%),
       linear-gradient(115deg, #0d3418 0%, #13261a 28%, #17152c 52%, #3a1650 76%, #6d1d5e 100%); }
-  .t-ambos .gx-map { display: block; position: absolute; top: 0; height: 100%; width: 50%; object-fit: cover; mix-blend-mode: screen; opacity: .26; inset: auto; }
+  .t-ambos .gx-bgl .gx-map { display: block; position: absolute; top: 0; height: 100%; width: 50%; object-fit: cover; mix-blend-mode: screen; opacity: .26; inset: auto; }
   .t-ambos .gx-map-v { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
   .t-ambos .gx-map-vi { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent); mask-image: linear-gradient(270deg, #000 55%, transparent); }
   .t-ambos .gx-map { height: 170%; opacity: .40; }
   #ficha .gx-map { top: 0; } #mercado .gx-map { top: -35%; } #ingresos .gx-map { top: -70%; } #sociedad .gx-map { top: -50%; }
   #mercado .gx-map-v, #sociedad .gx-map-v { object-position: 35% 50%; } #ingresos .gx-map-vi { object-position: 70% 50%; }
   .t-ambos .gx-bgl::after { background: linear-gradient(180deg, rgba(11,11,18,.80) 0%, rgba(11,11,18,0) 14%, rgba(11,11,18,0) 86%, rgba(11,11,18,.80) 100%); }
+
+  /* ===== Conclusiones rápidas ===== */
+  .gx-concl { background: var(--bg); }
+  .t-vi .gx-concl { background: radial-gradient(70% 90% at 85% 10%, rgba(255,110,160,.22), transparent 70%), radial-gradient(60% 80% at 10% 90%, rgba(120,70,200,.25), transparent 70%), var(--bg); }
+  .t-v .gx-concl { background: radial-gradient(70% 90% at 85% 10%, rgba(126,217,87,.16), transparent 70%), radial-gradient(60% 80% at 10% 90%, rgba(245,185,66,.10), transparent 70%), var(--bg); }
+  .t-ambos .gx-concl { background: radial-gradient(60% 90% at 0% 30%, rgba(126,217,87,.18), transparent 70%), radial-gradient(60% 90% at 100% 70%, rgba(255,61,139,.22), transparent 70%), var(--bg); }
+  .gx-ccs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 18px; }
+  .gx-cc { border-radius: var(--rad); padding: 22px 22px 24px; background: var(--card-grad); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .gx-cc-t { font-family: var(--cond); font-weight: 600; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.75); margin: 0 0 10px; }
+  .gx-cc-h { font-family: var(--disp); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.05; text-transform: uppercase; color: var(--title); margin: 0 0 10px; }
+  .gx-cc-b { margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9); }
+  .gx-cc-b b { color: #fff; font-variant-numeric: tabular-nums; }
+  .t-ambos .gx-cc:nth-child(1) { background: linear-gradient(160deg, #2a6a2c, #1a3a22 55%, #3a1a48); }
+  .t-ambos .gx-cc:nth-child(2) { background: linear-gradient(160deg, #1f2a44, #2a1f44 55%, #4a1f50); }
+  .t-ambos .gx-cc:nth-child(3) { background: linear-gradient(160deg, #3a1a48, #6a2060 55%, #a0306a); }
+  .gx-frase { margin-top: 14px; border-radius: var(--rad); padding: 24px 26px; border: 1px solid rgba(255,255,255,.14); background: rgba(var(--panel-rgb), .85); }
+  .gx-frase-t { font-family: var(--cond); font-weight: 600; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--eyebrow); margin: 0 0 8px; }
+  .t-vi .gx-frase-t { color: #ffd6a8; } .t-v .gx-frase-t { color: var(--v); }
+  .gx-frase-p { font-family: var(--cond); font-weight: 600; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; margin: 0; color: #fff; max-width: 60ch; }
+  .t-vi .gx-frase-p { color: #ffc0d6; }
+  .gx-frase-q { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 24px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .gx-frase-q p { margin: 0; font-size: 16px; color: rgba(255,255,255,.9); }
+  .gx-frase-q b { color: #fff; }
+  .gx-frase-n { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 </style>
 
 <div class="gx t-ambos" data-read lang="es">
@@ -407,6 +431,41 @@
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gx-band gx-sec gx-concl" id="conclusiones">
+    <div class="gx-in">
+      <p class="gx-eyebrow">En pocas palabras</p>
+      <h2 class="x-ambos">Lo que dicen los datos, <em>en claro</em></h2>
+      <h2 class="x-v">Lo que dejó <em>GTA V</em>, en claro</h2>
+      <h2 class="x-vi">Lo que deja <em>GTA VI</em>, en claro</h2>
+      <div class="gx-ccs x-v">
+          <article class="gx-cc"><p class="gx-cc-t">Ventas</p><h3 class="gx-cc-h">Récord de su época</h3><p class="gx-cc-b"><b>1.148 M USD</b> de hoy el primer día y <b>2.816 M</b> a los 6 meses. Vendió muy rápido y siguió vendiendo.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Bolsa</p><h3 class="gx-cc-h">El mes del lanzamiento no pagó</h3><p class="gx-cc-b">La acción de Take-Two quedó <b>0,8 pp</b> por debajo del mercado ese mes. Ganó antes (<b>+33,8 pp</b> el año previo) y después (<b>+20,9 pp</b> a 6 meses).</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">La gente</p><h3 class="gx-cc-h">Sin efecto visible en el trabajo</h3><p class="gx-cc-b">Las búsquedas de "call in sick" en EE. UU. apenas se movieron: <b>+1,5 %</b> frente a las 8 semanas previas.</p></article>
+      </div>
+      <div class="gx-ccs x-vi">
+          <article class="gx-cc"><p class="gx-cc-t">Ventas</p><h3 class="gx-cc-h">El primer día más grande</h3><p class="gx-cc-b"><b>3.790 M USD</b> el primer día y <b>32,5 M</b> copias en preventa. A 6 meses, entre <b>5.343</b> y <b>9.294 M</b> según el escenario.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Bolsa</p><h3 class="gx-cc-h">El récord no movió la acción</h3><p class="gx-cc-b">Take-Two quedó <b>0,6 pp</b> por debajo del mercado en el mes y <b>10,8 pp</b> por debajo el año previo. Una explicación posible: el mercado ya lo esperaba.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">La gente</p><h3 class="gx-cc-h">Una semana de "me reporto enfermo"</h3><p class="gx-cc-b">Las búsquedas de "call in sick" en EE. UU. llegaron a su máximo en dos años (<b>+31,9 %</b>) y bajaron la semana siguiente. El <b>18 %</b> de los trabajadores decía que pediría el día libre.</p></article>
+      </div>
+      <div class="gx-ccs x-ambos">
+          <article class="gx-cc"><p class="gx-cc-t">Ventas</p><h3 class="gx-cc-h">GTA VI vendió 3,3 veces más</h3><p class="gx-cc-b">En dólares de hoy, <b>3.790 M</b> frente a <b>1.148 M</b> el primer día. Sin ajustar la inflación parecerían 4,7 veces: la inflación explica parte del salto.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">Bolsa</p><h3 class="gx-cc-h">El lanzamiento no es cuando la acción gana</h3><p class="gx-cc-b">En los dos meses de lanzamiento, Take-Two quedó por debajo del mercado (<b>−0,8</b> y <b>−0,6 pp</b>). Antes de cada uno, la acción fue en direcciones opuestas.</p></article>
+          <article class="gx-cc"><p class="gx-cc-t">La gente</p><h3 class="gx-cc-h">La expectativa creció mucho</h3><p class="gx-cc-b">GTA V no dejó rastro en las búsquedas de "call in sick"; GTA VI marcó su máximo en dos años (<b>+31,9 %</b> frente a <b>+1,5 %</b>).</p></article>
+      </div>
+      <div class="gx-frase">
+        <p class="gx-frase-t">En una frase</p>
+        <p class="gx-frase-p x-v">Un éxito comercial enorme que no movió la acción en su mes ni la asistencia al trabajo.</p>
+        <p class="gx-frase-p x-vi">El lanzamiento más grande medido: la gente lo sintió durante una semana y la bolsa no lo premió.</p>
+        <p class="gx-frase-p x-ambos">Vender más no hizo subir la acción en el mes del lanzamiento, pero sí movió a la gente: el efecto social de GTA VI fue mucho más visible.</p>
+        <div class="gx-frase-q x-ambos">
+          <p><b>Para RR. HH.:</b> ante el próximo megalanzamiento, abrir con tiempo días libres o cambios de turno para esa semana.</p>
+          <p><b>Para finanzas:</b> no comprar la acción esperando el mes del lanzamiento; planear con el escenario conservador.</p>
+        </div>
+        <p class="gx-frase-n">Esto describe lo que pasó; no prueba causas.<span class="s-vi"> La cifra del primer día de GTA VI sigue pendiente de verificar en el informe oficial.</span></p>
       </div>
     </div>
   </section>
