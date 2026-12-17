@@ -1,0 +1,4 @@
+id_hito,juego,fecha,dias_desde_lanzamiento,valor_nominal_musd,valor_musd_nov2026,tipo_fuente
+V01,GTA V,2013-09-17,0,800.0,1148.1,estimacion_empresa
+V02,GTA V,2013-09-19,2,1000.0,1435.2,estimacion_empresa
+VI01,GTA VI,2026-11-19,0,3790.0,3790.0,estimacion_empresa

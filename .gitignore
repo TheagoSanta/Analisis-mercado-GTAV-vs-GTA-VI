@@ -1,0 +1,5 @@
+sql/gta.db
+datos/descarga_nueva/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

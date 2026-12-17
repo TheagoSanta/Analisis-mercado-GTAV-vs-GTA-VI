@@ -1,0 +1,14 @@
+n,tabla,paso,decision,motivo,filas_afectadas
+1,cpi,Filtrar periodo,Conservar ene 2011 – nov 2026,Antes de 2011 no hay datos del proyecto,1176
+2,precios_acciones,Duplicados y valores,Revisar fecha+ticker repetidos y precios ≤ 0,Control de calidad de E2,0
+3,precios_acciones,Huecos,Se conservan; no se rellenan,Hueco 26–31 oct 2012 = cierre de bolsa por el huracán Sandy (evento real),2
+4,precios_acciones,Asignar ventana,Marcar ventana; los márgenes quedan como 'fuera_de_ventana',Se descargaron días de margen antes y después de las ventanas de E1,106
+5,precios_acciones,Nuevas columnas,dias_desde_lanzamiento y cierre en USD nov 2026,Comparar días equivalentes y dinero de hoy,2398
+6,interes_busqueda,Periodos parciales,Marcar es_parcial=True y enviar a revisión,Google Trends entrega la última semana/mes sin terminar; su valor puede cambiar,6
+7,interes_busqueda,Fuera de alcance,Marcar 'GTA 6' en la ventana de GTA V,No representa interés real por GTA VI,140
+8,hitos_ventas,Ajuste por inflación,Agregar valor_usd_nov2026 a métricas de ingresos,Comparar 2013 y 2026 en dólares de hoy (las unidades no se ajustan),4
+9,hitos_ventas,Comparabilidad,Marcar VI03 como no comparable,"Mide una población distinta (solo consolas, preventa)",1
+10,hitos_ventas,Pendientes,Conservar y enviar a revisión,Fecha o cifra por verificar; no se inventa ni se borra,3
+11,evidencia_ausentismo,Alcance geográfico,Marcar en_alcance=False si no es EE. UU.,Decisión confirmada con el usuario en E3,4
+12,evidencia_ausentismo,Pendientes,Conservar y enviar a revisión,No se puede usar como cifra firme,3
+13,evidencia_ausentismo,Vacíos,Los vacíos se dejan vacíos (no se reemplazan por 0),Un dato ausente no es cero,4

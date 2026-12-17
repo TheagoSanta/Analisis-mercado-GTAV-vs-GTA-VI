@@ -1,0 +1,5 @@
+juego,termino,semana_lanzamiento,interes_semana,promedio_8_previas,var_vs_8_previas_pct,misma_semana_anio_anterior,var_vs_anio_anterior_pct,es_maximo_del_periodo
+GTA V,call in sick,2013-09-15,25,24.6,1.5,31,-19.4,False
+GTA V,sick day,2013-09-15,58,50.1,15.7,61,-4.9,False
+GTA VI,call in sick,2026-11-15,30,22.8,31.9,17,76.5,True
+GTA VI,sick day,2026-11-15,98,88.8,10.4,69,42.0,False

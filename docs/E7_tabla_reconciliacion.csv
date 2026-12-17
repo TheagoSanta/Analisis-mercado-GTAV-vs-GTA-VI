@@ -1,0 +1,47 @@
+n,chequeo,indicador,detalle,sql_originales,pandas_limpios,tablero,diferencia,coincide,explicacion
+1,1 · Registros,Filas de precios_acciones,"originales vs limpias (0 marcadas en revisión, no borradas)",2398.0,2398.0,,0.0,Sí,
+2,1 · Registros,Filas de interes_busqueda,"originales vs limpias (146 marcadas en revisión, no borradas)",1376.0,1376.0,,0.0,Sí,Se conservan todas; las dudosas quedan marcadas
+3,1 · Registros,Filas de hitos_ventas,"originales vs limpias (4 marcadas en revisión, no borradas)",8.0,8.0,,0.0,Sí,Se conservan todas; las dudosas quedan marcadas
+4,1 · Registros,Filas de evidencia_ausentismo,"originales vs limpias (7 marcadas en revisión, no borradas)",9.0,9.0,,0.0,Sí,Se conservan todas; las dudosas quedan marcadas
+5,1 · Registros,Filas de ventanas,"originales vs limpias (0 marcadas en revisión, no borradas)",9.0,9.0,,0.0,Sí,
+6,1 · Registros,Filas de cpi,meses desde ene 2011,191.0,191.0,,0.0,Sí,El original trae desde 1913; ambos caminos aplican el mismo filtro (≥ 2011)
+7,1 · Registros,Filas de precios dentro de alguna ventana,JOIN por rango (SQL) vs columna ventana (pandas),2292.0,2292.0,,0.0,Sí,
+8,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA V · 2_anios_antes,-42.41,-42.41,-42.41,0.0,Sí,
+9,2 · Indicadores,1 · Días de bolsa en la ventana,GTA V · 2_anios_antes,251.0,251.0,251.0,0.0,Sí,
+10,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA V · 1_anio_antes,33.82,33.82,33.82,0.0,Sí,
+11,2 · Indicadores,1 · Días de bolsa en la ventana,GTA V · 1_anio_antes,123.0,123.0,123.0,0.0,Sí,
+12,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA V · 6_meses_antes,2.71,2.71,2.71,0.0,Sí,
+13,2 · Indicadores,1 · Días de bolsa en la ventana,GTA V · 6_meses_antes,127.0,127.0,127.0,0.0,Sí,
+14,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA V · mes_lanzamiento,-0.78,-0.78,-0.78,0.0,Sí,
+15,2 · Indicadores,1 · Días de bolsa en la ventana,GTA V · mes_lanzamiento,23.0,23.0,23.0,0.0,Sí,
+16,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA V · 6_meses_despues,20.91,20.91,20.91,0.0,Sí,
+17,2 · Indicadores,1 · Días de bolsa en la ventana,GTA V · 6_meses_despues,102.0,102.0,102.0,0.0,Sí,
+18,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA VI · 2_anios_antes,16.7,16.7,16.7,0.0,Sí,
+19,2 · Indicadores,1 · Días de bolsa en la ventana,GTA VI · 2_anios_antes,250.0,250.0,250.0,0.0,Sí,
+20,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA VI · 1_anio_antes,-10.75,-10.75,-10.75,0.0,Sí,
+21,2 · Indicadores,1 · Días de bolsa en la ventana,GTA VI · 1_anio_antes,123.0,123.0,123.0,0.0,Sí,
+22,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA VI · 6_meses_antes,-8.63,-8.63,-8.63,0.0,Sí,
+23,2 · Indicadores,1 · Días de bolsa en la ventana,GTA VI · 6_meses_antes,128.0,128.0,128.0,0.0,Sí,
+24,2 · Indicadores,1 · Exceso TTWO − S&P 500 (pp),GTA VI · mes_lanzamiento,-0.58,-0.58,-0.58,0.0,Sí,
+25,2 · Indicadores,1 · Días de bolsa en la ventana,GTA VI · mes_lanzamiento,19.0,19.0,19.0,0.0,Sí,
+26,2 · Indicadores,2 · Ingresos (M USD nov 2026),V01 · GTA V · día 0,1148.1,1148.1,1148.1,0.0,Sí,
+27,2 · Indicadores,2 · Ingresos (M USD nov 2026),V02 · GTA V · día 2,1435.2,1435.2,1435.2,0.0,Sí,
+28,2 · Indicadores,2 · Ingresos (M USD nov 2026),VI03 · GTA VI · día -1,2360.0,2360.0,,0.0,Sí,No va al tablero: el tablero usa solo hitos comparables de Take-Two
+29,2 · Indicadores,2 · Ingresos (M USD nov 2026),VI01 · GTA VI · día 0,3790.0,3790.0,3790.0,0.0,Sí,
+30,2 · Indicadores,4 · Call in sick vs 8 semanas previas (%),GTA V · semana 2013-09-15,1.5,1.5,1.5,0.0,Sí,
+31,2 · Indicadores,4 · Call in sick vs 8 semanas previas (%),GTA VI · semana 2026-11-15,31.9,31.9,31.9,0.0,Sí,
+32,2 · Indicadores,6 · Volumen semana de lanzamiento (×),GTA V,3.28,3.28,3.28,0.0,Sí,
+33,2 · Indicadores,6 · Volumen semana de lanzamiento (×),GTA VI,2.35,2.35,2.35,0.0,Sí,
+34,2 · Indicadores,Tablero · cifra mostrada (M USD),Tarjeta día 1 · GTA VI,,3790.0,3790.0,0.0,Sí,Solo formato (punto de miles)
+35,2 · Indicadores,Tablero · cifra mostrada (M USD),Tarjeta día 1 · GTA V,,1148.1,1148.0,0.1,Sí (redondeo),El tablero redondea a millón entero: 1.148 M
+36,2 · Indicadores,Tablero · cifra mostrada (M USD),Tarjeta 6 meses · GTA V,,2816.0,2816.0,0.0,Sí,Solo formato
+37,3 · Publicado,V01 · ingresos día 1 GTA V (M USD nominales),fuente oficial vs base,800.0,800.0,,0.0,Sí,"Comunicado de Take-Two del 18 sep 2013 (SEC, anexo 99.1)"
+38,3 · Publicado,V02 · ingresos 3 días GTA V (M USD nominales),fuente oficial vs base,1000.0,1000.0,,0.0,Sí,"Comunicado de Take-Two del 20 sep 2013 (SEC, anexo 99.1)"
+39,3 · Publicado,CPI-U sep 2013 (sin ajuste estacional),fuente oficial vs base,234.149,234.149,,0.0,Sí,"FRED / BLS, serie CPIAUCNS"
+40,3 · Publicado,CPI-U nov 2026 (sin ajuste estacional),fuente oficial vs base,336.04,336.04,,0.0,Sí,"FRED / BLS, publicado el 10 dic 2026"
+41,3 · Publicado,Factor de inflación sep 2013 → nov 2026,fuente oficial vs base,1.4352,1.4352,,0.0,Sí,"336,040 ÷ 234,149"
+42,3 · Publicado,VI01 · ingresos día 1 GTA VI (M USD),fuente oficial vs base,3790.0,3790.0,,0.0,Sí,PENDIENTE: la cifra viene de prensa que cita a Take-Two; falta verla en el 8-K
+43,4 · Pruebas,Rutina · retorno TTWO mes de lanzamiento GTA V (%),a mano desde el CSV original,0.88,0.88,0.88,0.0,Sí,
+44,4 · Pruebas,Límite · días asignados a dos ventanas,17 oct → mes; 18 oct → 6 meses después,0.0,0.0,,0.0,Sí,Las ventanas no se pisan
+45,4 · Pruebas,Límite · días de bolsa en el mes de GTA VI,19 nov – 17 dic 2026,20.0,19.0,,1.0,No (explicado),Último dato = 2026-12-16: el cierre del 17 dic no existía al descargar. Se acepta y se declara como límite
+46,4 · Pruebas,Límite · semana 0 de GTA VI (Trends),lanzamiento jueves 19 nov,,,,,Sí,"Semana 0 = 2026-11-15 (domingo). Corregido en E5, bitácora E4 fila 14"
