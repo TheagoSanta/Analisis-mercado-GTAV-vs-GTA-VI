@@ -60,7 +60,7 @@ proyecto-gta/
 | E7 Reconciliación | `docs/E7_reconciliacion.md`, `docs/E7_tabla_reconciliacion.csv`, `notebooks/03_reconciliacion.ipynb` |
 | E8 Interpretación | `docs/E8_interpretacion.md` |
 | E9 Portafolio | este README y la versión `v1.0` |
-| E10 Defensa | `docs/E10_defensa.md` (se completa en E10) |
+| E10 Defensa | `docs/E10_defensa.md` |
 
 ## 4 · Cómo reproducirlo
 **En Google Colab (recomendado, un solo cuaderno)**
