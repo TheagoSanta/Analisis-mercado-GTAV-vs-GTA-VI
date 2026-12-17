@@ -1,158 +1,299 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-  .gx { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
-  .gx-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); line-height: 1.15; }
-  .gx-kicker { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 var(--cds-gap-xs); }
-  .gx-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: 0; max-width: 62rem; }
-  .gx-lede b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-  .gx-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .gx-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .gx-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-  .gx-sw-v { background: var(--gx-v); } .gx-sw-vi { background: var(--gx-vi); }
-  .gx-sw-hatch { background: repeating-linear-gradient(45deg, var(--gx-vi) 0 2px, transparent 2px 5px); border: 1.5px solid var(--gx-vi); }
-  .gx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
-  .gx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
-  .gx-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
-  .gx-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; margin: 0; }
-  .gx-kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; line-height: 1.4; }
-  .gx-kpi-sub b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-  .gx-section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-  .gx-section > p { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 60rem; line-height: 1.45; }
-  .gx-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); }
-  .gx-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
-  .gx-card .gx-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); line-height: 1.4; }
-  .gx-chart { position: relative; min-height: 290px; width: 100%; }
+  @font-face { font-family: "GX Anton"; src: url(/_blob/fa1a200cec772da07b62a13921b7a9d9) format("woff2"); font-display: swap; }
+  @font-face { font-family: "GX Barlow"; src: url(/_blob/300431af8f9871a2a33400c578b7f777) format("woff2"); font-weight: 600; font-display: swap; }
+  #dash-root { --dash-gutter: 0; }
+  .gx {
+    --bg: #160a2b; --panel: #211040; --panel2: #2b1450; --line: #3e2166; --ink: #fff3ea; --muted: #cbb7dc;
+    --v: #2ee6d6; --vi: #ff3d8b; --gold: #ffc24a; --sun: #ff7a3d; --grid: rgba(255,255,255,.09);
+    --disp: "GX Anton", Impact, "Arial Narrow", sans-serif; --cond: "GX Barlow", "Arial Narrow", sans-serif;
+    color-scheme: dark; background: var(--bg); color: var(--ink); font-family: var(--font-anthropic-sans), system-ui, sans-serif;
+    font-size: 16px; line-height: 1.55; overflow-x: clip;
+  }
+  .gx *, .gx *::before { box-sizing: border-box; min-width: 0; }
+  .gx-band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px); }
+  .gx-in { max-width: 1240px; margin: 0 auto; }
+
+  /* Portada */
+  .gx-hero { position: relative; min-height: clamp(540px, 74vh, 700px); display: flex; align-items: flex-start; overflow: hidden; padding-top: clamp(28px, 5vw, 64px); padding-bottom: 210px; }
+  .gx-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .gx-hero .gx-in { position: relative; width: 100%; }
+  .gx-hero-txt { max-width: 640px; text-shadow: 0 2px 18px rgba(22,10,43,.85); }
+  .gx-kick { font-family: var(--cond); font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 10px; }
+  .gx h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.02; margin: 0 0 16px; letter-spacing: .005em; }
+  .gx h1 b { font-weight: 400; color: var(--vi); font-variant-numeric: tabular-nums; }
+  .gx-lede { font-size: 17px; margin: 0 0 22px; max-width: 60ch; }
+  .gx-lede b { font-variant-numeric: tabular-nums; }
+  .gx-chips { display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: var(--cond); font-weight: 600; font-size: 16px; margin-bottom: 20px; }
+  .gx-chips span { display: inline-flex; align-items: center; gap: 8px; }
+  .gx-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+  .gx-dot-v { background: var(--v); box-shadow: 0 0 10px var(--v); } .gx-dot-vi { background: var(--vi); box-shadow: 0 0 10px var(--vi); }
+  .gx-dot-hatch { border-radius: 3px; background: repeating-linear-gradient(45deg, var(--vi) 0 2px, transparent 2px 5px); border: 1.5px solid var(--vi); }
+
+  /* Controles */
+  .gx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .gx-ctl-l { font-family: var(--cond); font-weight: 600; font-size: 16px; color: var(--muted); }
+  .gx-seg { display: inline-flex; flex-wrap: wrap; background: rgba(22,10,43,.72); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
+  .gx-seg button { appearance: none; border: 0; background: transparent; color: var(--ink); font-family: var(--cond); font-weight: 600; font-size: 16px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
+  .gx-seg button:hover { background: rgba(255,255,255,.08); }
+  .gx-seg button[aria-pressed="true"] { background: linear-gradient(90deg, var(--vi), var(--sun)); color: #1a0826; }
+  .gx-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Cifras clave */
+  .gx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: -150px; position: relative; }
+  .gx-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .gx-kpi { border-top: 3px solid var(--vi); }
+  .gx-kpi:nth-child(2) { border-top-color: var(--sun); } .gx-kpi:nth-child(3) { border-top-color: var(--gold); } .gx-kpi:nth-child(4) { border-top-color: var(--v); }
+  .gx-kpi-l { font-family: var(--cond); font-weight: 600; font-size: 16px; color: var(--muted); margin: 0 0 6px; line-height: 1.25; }
+  .gx-kpi-n { font-family: var(--disp); font-size: clamp(34px, 3.6vw, 46px); line-height: 1.05; margin: 0; font-variant-numeric: tabular-nums; }
+  .gx-kpi-s { font-size: 14px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+  .gx-kpi-s b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Secciones */
+  .gx-sec h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; margin: 0 0 10px; }
+  .gx-sec h2 em { font-style: normal; color: var(--gold); }
+  .gx-sec-p { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+  .gx-alt { background: linear-gradient(180deg, #1d0c38, #160a2b); }
+  .gx-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+  .gx-card h3 { font-family: var(--cond); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 0 0 4px; }
+  .gx-note { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  .gx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+
+  /* Detalle del periodo */
+  .gx-det { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-bottom: 14px; }
+  .gx-det-c { background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--v); border-radius: 12px; padding: 16px 18px; }
+  .gx-det-c.vi { border-left-color: var(--vi); }
+  .gx-det-c.dim { opacity: .4; }
+  .gx-det-h { font-family: var(--cond); font-weight: 600; font-size: 17px; margin: 0; }
+  .gx-det-f { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .gx-det-n { font-family: var(--disp); font-size: 40px; line-height: 1.05; margin: 0; font-variant-numeric: tabular-nums; }
+  .gx-det-c .gx-det-n { color: var(--v); } .gx-det-c.vi .gx-det-n { color: var(--vi); }
+  .gx-det-r { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .gx-det-r b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .gx-det-na { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+
+  /* Gráficos */
+  .gx-chart { position: relative; min-height: 300px; width: 100%; }
   .gx-chart svg { display: block; width: 100%; overflow: visible; }
-  .gx-chart .tick text, .gx-chart .gx-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
-  .gx-chart .tick line { stroke: var(--cds-chart-grid); }
-  .gx-chart .domain { stroke: var(--cds-chart-axis); }
-  .gx-chart .gx-val { fill: var(--color-fg); font-size: 11px; font-variant-numeric: tabular-nums; }
-  .gx-chart .gx-muted { fill: var(--color-fg-muted); font-size: 11px; }
-  .gx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 8px 10px; font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
-  .gx-tip .gx-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
-  .gx-tip .gx-tip-r { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-  .gx-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
-  .gx-table-wrap { overflow-x: auto; }
-  .gx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
-  .gx-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; }
-  .gx-table td { border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; vertical-align: top; }
-  .gx-table td.num, .gx-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .gx details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
-  .gx summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
-  .gx details ul { color: var(--color-fg-muted); line-height: 1.55; padding-left: 1.2rem; }
+  .gx-chart .tick text, .gx-chart .gx-axl { fill: var(--muted); font-size: 13px; font-family: var(--font-anthropic-sans), sans-serif; }
+  .gx-chart .tick line { stroke: var(--grid); }
+  .gx-chart .domain { stroke: rgba(255,255,255,.25); }
+  .gx-chart .gx-val { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gx-chart .gx-mut { fill: var(--muted); font-size: 12px; }
+  .gx-chart .gx-name { font-family: var(--cond); font-weight: 600; font-size: 15px; }
+  .gx-tip { position: absolute; pointer-events: none; background: #0f0620; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.5); border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.45; white-space: nowrap; z-index: 3; color: var(--ink); }
+  .gx-tip-h { color: var(--muted); margin-bottom: 2px; }
+  .gx-tip-r { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .gx-err { color: #ff8fa3; font-size: 14px; padding: 16px 0; }
+  .gx-small { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+  .gx-small b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* Tabla */
+  .gx-tw { overflow-x: auto; }
+  .gx-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .gx-table th { text-align: left; font-family: var(--cond); font-weight: 600; font-size: 15px; color: var(--muted); border-bottom: 1px solid var(--line); padding: 8px; }
+  .gx-table td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+  .gx-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .gx-table td.num:nth-child(3) { color: var(--gold); font-weight: 600; }
+
+  .gx details { border-top: 1px solid var(--line); padding-top: 18px; }
+  .gx summary { cursor: pointer; font-family: var(--cond); font-weight: 600; font-size: 18px; min-height: 44px; display: flex; align-items: center; }
+  .gx details ul { color: var(--muted); padding-left: 1.2rem; margin: 8px 0 0; }
+  .gx details li b { color: var(--ink); }
+  @media (max-width: 600px) { .gx-hero { padding-bottom: 190px; } .gx-kpis { margin-top: -130px; } .gx-seg button { padding: 0 12px; } }
+  @media (prefers-reduced-motion: no-preference) { .gx-seg button { transition: background .2s ease; } }
 </style>
 
 <div class="gx" data-read lang="es">
-  <header class="gx-head" id="encabezado">
-    <p class="gx-kicker">Análisis para comités directivos · corte 17 dic 2026 · dinero en USD de nov 2026</p>
-    <h1>El efecto de un megalanzamiento: GTA V (2013) frente a GTA VI (2026)</h1>
-    <p class="gx-lede">En dólares de hoy, GTA VI vendió <b data-draw="ratio" data-source="ratio_dia1" class="dash-skeleton">—</b> veces más que GTA V en su primer día. La acción de Take-Two no le ganó al mercado en ninguno de los dos meses de lanzamiento, y la semana de GTA VI las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</b>, su máximo en dos años.</p>
-    <div class="gx-legend" aria-hidden="true">
-      <span><i class="gx-sw gx-sw-v"></i>GTA V · lanzado el 17 sep 2013</span>
-      <span><i class="gx-sw gx-sw-vi"></i>GTA VI · lanzado el 19 nov 2026</span>
+  <header class="gx-band gx-hero" id="encabezado">
+    <svg class="gx-scene" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gx-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#160a2b"/><stop offset=".38" stop-color="#36105a"/><stop offset=".62" stop-color="#9c1663"/><stop offset=".8" stop-color="#ff5a46"/><stop offset=".9" stop-color="#ffa64d"/>
+        </linearGradient>
+        <linearGradient id="gx-sunf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ff8a45"/><stop offset="1" stop-color="#ff2f86"/></linearGradient>
+        <linearGradient id="gx-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f5c"/><stop offset="1" stop-color="#160a2b"/></linearGradient>
+        <mask id="gx-cut"><rect width="1440" height="600" fill="#fff"/><g fill="#000"><rect x="0" y="392" width="1440" height="5"/><rect x="0" y="414" width="1440" height="7"/><rect x="0" y="438" width="1440" height="9"/><rect x="0" y="462" width="1440" height="11"/></g></mask>
+      </defs>
+      <rect width="1440" height="600" fill="url(#gx-sky)"/>
+      <circle cx="1040" cy="478" r="190" fill="url(#gx-sunf)" mask="url(#gx-cut)"/>
+      <g fill="#5b1667" opacity=".85">
+        <rect x="770" y="430" width="34" height="58"/><rect x="808" y="408" width="22" height="80"/><rect x="834" y="440" width="40" height="48"/>
+        <rect x="1236" y="418" width="26" height="70"/><rect x="1266" y="396" width="18" height="92"/><rect x="1288" y="436" width="44" height="52"/><rect x="1336" y="424" width="24" height="64"/>
+      </g>
+      <rect y="486" width="1440" height="114" fill="url(#gx-sea)"/>
+      <g fill="#ff8ab0" opacity=".55">
+        <rect x="930" y="500" width="220" height="3" rx="1.5"/><rect x="960" y="514" width="160" height="3" rx="1.5"/><rect x="985" y="530" width="110" height="3" rx="1.5"/><rect x="1010" y="548" width="60" height="3" rx="1.5"/>
+      </g>
+      <g fill="#0c0418">
+        <path d="M1356 600 C1350 520 1360 430 1392 330 L1402 333 C1372 432 1364 520 1372 600 Z"/>
+        <path d="M1397 332 C1350 300 1290 300 1250 330 C1300 312 1350 318 1394 340 Z"/>
+        <path d="M1397 332 C1370 280 1320 252 1270 252 C1320 270 1360 298 1392 338 Z"/>
+        <path d="M1397 332 C1410 280 1450 250 1500 250 L1500 262 C1460 266 1424 296 1402 340 Z"/>
+        <path d="M1397 332 C1440 316 1490 330 1520 372 C1480 344 1440 338 1400 342 Z"/>
+        <path d="M1397 332 C1380 352 1350 396 1342 440 C1366 400 1384 370 1404 340 Z"/>
+        <path d="M1206 600 C1204 545 1212 490 1230 440 L1238 442 C1222 492 1216 546 1220 600 Z"/>
+        <path d="M1234 441 C1205 420 1166 418 1140 438 C1172 428 1204 432 1231 447 Z"/>
+        <path d="M1234 441 C1220 410 1190 394 1160 392 C1192 404 1214 422 1230 446 Z"/>
+        <path d="M1234 441 C1250 410 1282 398 1312 402 C1282 410 1256 426 1238 447 Z"/>
+        <path d="M1234 441 C1262 436 1292 452 1306 478 C1284 460 1260 452 1236 448 Z"/>
+        <path d="M64 600 C70 510 54 420 18 330 L8 334 C42 424 56 512 48 600 Z"/>
+        <path d="M13 332 C60 302 116 304 150 334 C106 318 60 322 16 342 Z"/>
+        <path d="M13 332 C40 284 86 258 132 260 C88 276 50 302 18 338 Z"/>
+        <path d="M13 332 C20 360 46 400 54 444 C34 402 18 372 8 340 Z"/>
+      </g>
+    </svg>
+    <div class="gx-in">
+      <div class="gx-hero-txt">
+        <p class="gx-kick">GTA V (2013) frente a GTA VI (2026) · corte 17 dic 2026 · USD de nov 2026</p>
+        <h1>GTA VI vendió <b data-draw="ratio" data-source="ratio_dia1" class="dash-skeleton">—</b> veces más que GTA V en su primer día</h1>
+        <p class="gx-lede">Aun así, la acción de Take-Two no le ganó al mercado en ninguno de los dos meses de lanzamiento. Y la semana de GTA VI, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</b>, su máximo en dos años.</p>
+        <div class="gx-chips" aria-hidden="true">
+          <span><i class="gx-dot gx-dot-v"></i>GTA V · 17 sep 2013</span>
+          <span><i class="gx-dot gx-dot-vi"></i>GTA VI · 19 nov 2026</span>
+        </div>
+        <div class="gx-ctl" id="control-juego">
+          <span class="gx-ctl-l" id="lbl-juego">Ver en los gráficos</span>
+          <div class="gx-seg" role="group" aria-labelledby="lbl-juego">
+            <button type="button" id="j-ambos" data-ctl="juego" data-val="ambos" aria-pressed="true">Ambos</button>
+            <button type="button" id="j-v" data-ctl="juego" data-val="GTA V" aria-pressed="false">GTA V</button>
+            <button type="button" id="j-vi" data-ctl="juego" data-val="GTA VI" aria-pressed="false">GTA VI</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section class="gx-kpis" id="cifras-clave">
-    <div class="gx-card" id="kpi-dia1" data-embeddable>
-      <p class="gx-kpi-label">Ingresos del primer día · GTA VI</p>
-      <p class="gx-kpi-value"><span data-draw="kpi-vi01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" class="dash-skeleton">—</span></p>
-      <p class="gx-kpi-sub">GTA V: <b data-draw="kpi-v01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01">—</b> en dólares de hoy. La prensa compara en dólares nominales y dice "casi 5 veces".</p>
-    </div>
-    <div class="gx-card" id="kpi-proyeccion" data-embeddable>
-      <p class="gx-kpi-label">Ingresos a 6 meses · GTA VI (escenario)</p>
-      <p class="gx-kpi-value"><span data-draw="kpi-cons" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario conservador" class="dash-skeleton">—</span> a <span data-draw="kpi-base" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario base">—</span></p>
-      <p class="gx-kpi-sub">GTA V real: <b data-draw="kpi-v6m" data-source="proyeccion" data-field="seis_meses_musd" data-where="juego=GTA V">—</b>. Escenario con el patrón de crecimiento de GTA V, no una predicción.</p>
-    </div>
-    <div class="gx-card" id="kpi-ausentismo" data-embeddable>
-      <p class="gx-kpi-label">"call in sick" en EE. UU. · semana del lanzamiento</p>
-      <p class="gx-kpi-value"><span data-draw="kpi-cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</span></p>
-      <p class="gx-kpi-sub">GTA VI frente a las 8 semanas previas. Frente a la misma semana de 2025: <b data-draw="kpi-cis-yoy" data-source="ausentismo" data-field="var_vs_anio_anterior_pct" data-where="juego=GTA VI&amp;termino=call in sick">—</b>. GTA V: <b data-draw="kpi-cis-v" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick">—</b>.</p>
-    </div>
-    <div class="gx-card" id="kpi-mercado" data-embeddable>
-      <p class="gx-kpi-label">TTWO frente al S&amp;P 500 · mes de lanzamiento</p>
-      <p class="gx-kpi-value"><span data-draw="kpi-ex-vi" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" class="dash-skeleton">—</span></p>
-      <p class="gx-kpi-sub">GTA VI, en puntos porcentuales. GTA V: <b data-draw="kpi-ex-v" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento">—</b>. El volumen negociado se multiplicó por <b data-draw="kpi-vol-v" data-source="volumen" data-field="veces" data-where="juego=GTA V">—</b> y <b data-draw="kpi-vol-vi" data-source="volumen" data-field="veces" data-where="juego=GTA VI">—</b>.</p>
-    </div>
-  </section>
+  <div class="gx-band" style="padding-top:0">
+    <section class="gx-in gx-kpis" id="cifras-clave">
+      <div class="gx-card gx-kpi" id="kpi-dia1" data-embeddable>
+        <p class="gx-kpi-l">Ingresos del primer día · GTA VI</p>
+        <p class="gx-kpi-n"><span data-draw="kpi-vi01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=VI01" class="dash-skeleton">—</span></p>
+        <p class="gx-kpi-s">GTA V: <b data-draw="kpi-v01" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V01">—</b> en dólares de hoy. La cifra de GTA VI viene de prensa que cita a Take-Two.</p>
+      </div>
+      <div class="gx-card gx-kpi" id="kpi-proyeccion" data-embeddable>
+        <p class="gx-kpi-l">Ingresos a 6 meses · GTA VI · escenario <span data-draw="esc-nombre">—</span></p>
+        <p class="gx-kpi-n" data-draw="kpi-proy" data-source="proyeccion">—</p>
+        <p class="gx-kpi-s">GTA V real: <b data-draw="kpi-v6m" data-source="proyeccion" data-field="seis_meses_musd" data-where="juego=GTA V">—</b>. Es un escenario con la curva de GTA V, no una predicción.</p>
+      </div>
+      <div class="gx-card gx-kpi" id="kpi-ausentismo" data-embeddable>
+        <p class="gx-kpi-l">"call in sick" en EE. UU. · semana del lanzamiento de GTA VI</p>
+        <p class="gx-kpi-n"><span data-draw="kpi-cis-vi" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" class="dash-skeleton">—</span></p>
+        <p class="gx-kpi-s">Frente a las 8 semanas previas. Frente a la misma semana de 2025: <b data-draw="kpi-cis-yoy" data-source="ausentismo" data-field="var_vs_anio_anterior_pct" data-where="juego=GTA VI&amp;termino=call in sick">—</b>. GTA V: <b data-draw="kpi-cis-v" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick">—</b>.</p>
+      </div>
+      <div class="gx-card gx-kpi" id="kpi-mercado" data-embeddable>
+        <p class="gx-kpi-l">TTWO frente al S&amp;P 500 · mes de lanzamiento de GTA VI</p>
+        <p class="gx-kpi-n"><span data-draw="kpi-ex-vi" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" class="dash-skeleton">—</span></p>
+        <p class="gx-kpi-s">En puntos porcentuales. GTA V: <b data-draw="kpi-ex-v" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento">—</b>. El volumen negociado se multiplicó por <b data-draw="kpi-vol-v" data-source="volumen" data-field="veces" data-where="juego=GTA V">—</b> y <b data-draw="kpi-vol-vi" data-source="volumen" data-field="veces" data-where="juego=GTA VI">—</b>.</p>
+      </div>
+    </section>
+  </div>
 
-  <section class="gx-section" id="mercado">
-    <h2>Mercado: la bolsa descuenta el lanzamiento antes de que ocurra</h2>
-    <p>Retorno de la acción de Take-Two (TTWO) menos el retorno del S&amp;P 500 en cada periodo. Un valor positivo significa que la acción le ganó al mercado.</p>
-    <div class="gx-grid2">
-      <div class="gx-card" id="grafico-exceso" data-embeddable>
-        <h3>Retorno de TTWO por encima del mercado, por periodo</h3>
-        <p class="gx-note">Puntos porcentuales. GTA VI aún no tiene periodo "6 meses después".</p>
-        <div class="gx-chart" data-draw="g-exceso" data-source="retornos"></div>
+  <section class="gx-band gx-sec" id="mercado">
+    <div class="gx-in">
+      <h2>Mercado: la bolsa no premia el <em>mes</em> del lanzamiento</h2>
+      <p class="gx-sec-p">Retorno de la acción de Take-Two (TTWO) menos el retorno del S&amp;P 500. Positivo significa que la acción le ganó al mercado. Elige un periodo, o toca una barra, para ver su detalle.</p>
+      <div class="gx-bar">
+        <div class="gx-ctl" id="control-periodo">
+          <span class="gx-ctl-l" id="lbl-vent">Periodo</span>
+          <div class="gx-seg" role="group" aria-labelledby="lbl-vent">
+            <button type="button" id="v-2a" data-ctl="vent" data-val="2_anios_antes" aria-pressed="false">2 años antes</button>
+            <button type="button" id="v-1a" data-ctl="vent" data-val="1_anio_antes" aria-pressed="false">1 año antes</button>
+            <button type="button" id="v-6m" data-ctl="vent" data-val="6_meses_antes" aria-pressed="false">6 meses antes</button>
+            <button type="button" id="v-mes" data-ctl="vent" data-val="mes_lanzamiento" aria-pressed="true">Mes</button>
+            <button type="button" id="v-6d" data-ctl="vent" data-val="6_meses_despues" aria-pressed="false">6 meses después</button>
+          </div>
+        </div>
       </div>
-      <div class="gx-card" id="grafico-trayectoria" data-embeddable>
-        <h3>Precio de TTWO desde 2 años antes de cada lanzamiento</h3>
-        <p class="gx-note">Índice base 100 = primer día del periodo "2 años antes". Alineado por días hasta el lanzamiento.</p>
-        <div class="gx-chart" data-draw="g-trayectoria" data-source="ttwo"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="gx-section" id="ingresos">
-    <h2>Ingresos: GTA VI es 3 veces GTA V, no 5</h2>
-    <p>Ventas en miles de millones de USD de noviembre de 2026. El día 1 de ambos es una estimación publicada por Take-Two. El mes 1 y los 6 meses de GTA VI son escenarios que aplican las proporciones reales de GTA V: el conservador supone que la preventa récord ya capturó casi toda la demanda inicial.</p>
-    <div class="gx-card" id="grafico-ingresos" data-embeddable>
-      <h3>Ingresos acumulados: GTA V real frente a escenarios de GTA VI</h3>
-      <div class="gx-legend" aria-hidden="true">
-        <span><i class="gx-sw gx-sw-v"></i>GTA V · real / estimado</span>
-        <span><i class="gx-sw gx-sw-hatch"></i>GTA VI · escenario conservador</span>
-        <span><i class="gx-sw gx-sw-vi"></i>GTA VI · escenario base</span>
-      </div>
-      <div class="gx-chart" data-draw="g-ingresos" data-source="proyeccion"></div>
-    </div>
-  </section>
-
-  <section class="gx-section" id="sociedad">
-    <h2>Sociedad: más expectativa y una señal de ausentismo que dura días</h2>
-    <p>Interés de búsqueda de Google Trends (0–100, relativo al máximo de cada consulta). No cuenta personas: muestra hacia dónde se movió la atención.</p>
-    <div class="gx-grid2">
-      <div class="gx-card" id="grafico-call-in-sick" data-embeddable>
-        <h3>Búsquedas de "call in sick" en EE. UU., por semana</h3>
-        <p class="gx-note">Semana 0 = la semana que contiene el lanzamiento.</p>
-        <div class="gx-chart" data-draw="g-cis" data-source="serie_cis"></div>
-      </div>
-      <div class="gx-card" id="grafico-interes" data-embeddable>
-        <h3>Interés global por cada juego, por mes</h3>
-        <p class="gx-note">"GTA 5" y "GTA 6" consultados juntos, así que comparten escala. Mes 0 = mes del lanzamiento.</p>
-        <div class="gx-chart" data-draw="g-interes" data-source="serie_interes"></div>
-      </div>
-    </div>
-    <div class="gx-card" id="tabla-encuestas" data-embeddable style="margin-top: var(--cds-gap-md);">
-      <h3>Encuestas de intención en EE. UU. (antes del lanzamiento de GTA VI)</h3>
-      <p class="gx-note">Miden lo que la gente dijo que haría, no ausencias reales. Para GTA V no existe una encuesta comparable.</p>
-      <div class="gx-table-wrap">
-        <table class="gx-table" data-source="evidencia" data-row-key="id_evidencia">
-          <thead><tr><th data-field="id_evidencia">Id</th><th data-field="descripcion">Qué mide</th><th class="num" data-field="porcentaje">%</th><th class="num" data-field="tamano_muestra">Muestra</th><th data-field="tipo_evidencia">Tipo</th></tr></thead>
-          <tbody data-draw="t-evidencia"></tbody>
-        </table>
+      <div class="gx-det" id="detalle-periodo" data-draw="v-detalle" data-source="retornos"></div>
+      <div class="gx-grid2">
+        <div class="gx-card" id="grafico-exceso" data-embeddable>
+          <h3>Retorno de TTWO por encima del mercado</h3>
+          <p class="gx-note">Puntos porcentuales por periodo. GTA VI aún no tiene "6 meses después".</p>
+          <div class="gx-chart" data-draw="g-exceso" data-source="retornos"></div>
+        </div>
+        <div class="gx-card" id="grafico-trayectoria" data-embeddable>
+          <h3>Precio de TTWO, de 2 años antes al lanzamiento y después</h3>
+          <p class="gx-note">Índice 100 = primer día de "2 años antes". La franja dorada es el periodo elegido.</p>
+          <div class="gx-chart" data-draw="g-trayectoria" data-source="ttwo"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <details id="metodologia">
-    <summary>Método, supuestos y límites</summary>
-    <ul>
-      <li><b>Inflación:</b> todo valor en dinero se pasa a USD de noviembre de 2026 con el CPI-U de EE. UU. (BLS). 1 USD de septiembre de 2013 = 1,4352 USD de hoy.</li>
-      <li><b>Periodos:</b> 2 años antes, 1 año antes (de 12 a 6 meses), 6 meses antes, mes del lanzamiento y 6 meses después. El mes de GTA VI se cierra al 17 dic 2026 (28 días).</li>
-      <li><b>Proyección:</b> ingreso de GTA V ≈ unidades vendidas a tiendas × 59,99 USD. Razones de GTA V: mes 1 ÷ día 1 = 2,175; 3 días ÷ día 1 = 1,25; 6 meses ÷ mes 1 = 1,128.</li>
-      <li><b>Fuentes:</b> Yahoo Finance (precios), Google Trends (búsquedas), FRED/BLS (CPI), comunicados de Take-Two ante la SEC (GTA V) y prensa que cita a Take-Two (GTA VI, pendiente de verificar en la fuente original).</li>
-      <li><b>Límites:</b> el precio de TTWO depende de más cosas que GTA; Google Trends es relativo y no cuenta personas; las encuestas miden intención; GTA VI lleva menos de un mes en el mercado.</li>
-      <li><b>Reproducible:</b> los notebooks 01 y 02 del proyecto generan cada cifra de esta página desde los datos originales.</li>
-    </ul>
-  </details>
+  <section class="gx-band gx-sec gx-alt" id="ingresos">
+    <div class="gx-in">
+      <h2>Ingresos: GTA VI es <em>3 veces</em> GTA V, no 5</h2>
+      <p class="gx-sec-p">Miles de millones de USD de noviembre de 2026. El día 1 de ambos lo estimó Take-Two. El mes 1 y los 6 meses de GTA VI son escenarios con las proporciones reales de GTA V; el conservador supone que la preventa ya capturó casi toda la demanda inicial.</p>
+      <div class="gx-card" id="grafico-ingresos" data-embeddable>
+        <div class="gx-bar">
+          <h3>Ingresos acumulados: GTA V real frente a GTA VI</h3>
+          <div class="gx-ctl" id="control-escenario">
+            <span class="gx-ctl-l" id="lbl-esc">Escenario de GTA VI</span>
+            <div class="gx-seg" role="group" aria-labelledby="lbl-esc">
+              <button type="button" id="e-cons" data-ctl="esc" data-val="conservador" aria-pressed="true">Conservador</button>
+              <button type="button" id="e-base" data-ctl="esc" data-val="base" aria-pressed="false">Base</button>
+            </div>
+          </div>
+        </div>
+        <div class="gx-chart" data-draw="g-ingresos" data-source="proyeccion"></div>
+        <p class="gx-small" data-draw="ing-otro" data-source="proyeccion">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gx-band gx-sec" id="sociedad">
+    <div class="gx-in">
+      <h2>Sociedad: más expectativa y un pico de <em>"call in sick"</em></h2>
+      <p class="gx-sec-p">Interés de búsqueda de Google Trends (0–100, relativo al máximo de cada consulta). No cuenta personas: muestra hacia dónde se movió la atención. Una búsqueda no es una falta al trabajo.</p>
+      <div class="gx-grid2">
+        <div class="gx-card" id="grafico-call-in-sick" data-embeddable>
+          <h3>"call in sick" en EE. UU., por semana</h3>
+          <p class="gx-note">Semana 0 = la semana que contiene el lanzamiento.</p>
+          <div class="gx-chart" data-draw="g-cis" data-source="serie_cis"></div>
+        </div>
+        <div class="gx-card" id="grafico-interes" data-embeddable>
+          <h3>Interés global por cada juego, por mes</h3>
+          <p class="gx-note">"GTA 5" y "GTA 6" consultados juntos: comparten escala. Mes 0 = mes del lanzamiento.</p>
+          <div class="gx-chart" data-draw="g-interes" data-source="serie_interes"></div>
+        </div>
+      </div>
+      <div class="gx-card" id="tabla-encuestas" data-embeddable style="margin-top:14px">
+        <h3>Encuestas de intención en EE. UU., antes del lanzamiento de GTA VI</h3>
+        <p class="gx-note">Miden lo que la gente dijo que haría, no ausencias reales. Para GTA V no hay una encuesta comparable.</p>
+        <div class="gx-tw">
+          <table class="gx-table" data-source="evidencia" data-row-key="id_evidencia">
+            <thead><tr><th data-field="id_evidencia">Id</th><th data-field="descripcion">Qué mide</th><th class="num" data-field="porcentaje">%</th><th class="num" data-field="tamano_muestra">Muestra</th><th data-field="tipo_evidencia">Tipo</th></tr></thead>
+            <tbody data-draw="t-evidencia"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gx-band" style="padding-top:0">
+    <details class="gx-in" id="metodologia">
+      <summary>Método, supuestos y límites</summary>
+      <ul>
+        <li><b>Inflación:</b> todo valor en dinero se pasa a USD de noviembre de 2026 con el CPI-U de EE. UU. (BLS). 1 USD de septiembre de 2013 = 1,4352 USD de hoy.</li>
+        <li><b>Periodos:</b> 2 años antes, 1 año antes (de 12 a 6 meses), 6 meses antes, mes del lanzamiento y 6 meses después. El mes de GTA VI se cierra al 17 dic 2026; el último precio disponible es del 16 dic.</li>
+        <li><b>Proyección:</b> ingreso de GTA V ≈ unidades vendidas a tiendas × 59,99 USD. Razones de GTA V: mes 1 ÷ día 1 = 2,175; 3 días ÷ día 1 = 1,25; 6 meses ÷ mes 1 = 1,128.</li>
+        <li><b>Fuentes:</b> Yahoo Finance (precios), Google Trends (búsquedas), FRED/BLS (CPI), comunicados de Take-Two ante la SEC (GTA V) y prensa que cita a Take-Two (GTA VI, pendiente de verificar en el 8-K).</li>
+        <li><b>Reconciliación:</b> cada cifra se calculó por SQL, pandas y este tablero; 44 de 46 comparaciones coinciden exactamente y las otras dos están explicadas.</li>
+        <li><b>Límites:</b> son dos casos; el precio de TTWO depende de más cosas que GTA; Google Trends es relativo; las encuestas miden intención; GTA VI lleva menos de un mes en el mercado.</li>
+        <li><b>Estilo visual:</b> inspirado en el ambiente de Vice City; no usa logotipos, arte ni marcas de Rockstar Games o Take-Two.</li>
+      </ul>
+    </details>
+  </div>
 </div>
 
 <script>
+  window.GXS = { juego: "ambos", esc: "conservador", vent: "mes_lanzamiento" };
   window.GX = (function () {
-    const loc = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", " USD"], minus: "−" });
+    const loc = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", ""], minus: "−" });
     const f = {
-      n0: loc.format(",.0f"), n1: loc.format(",.1f"), n2: loc.format(",.2f"),
+      n0: loc.format(",.0f"), n1: loc.format(",.1f"),
       pct: (v) => loc.format("+,.1f")(v) + " %",
       pp: (v) => loc.format("+,.1f")(v) + " pp",
       musd: (v) => loc.format(",.0f")(v) + " M",
@@ -160,7 +301,8 @@
       x: (v) => loc.format(",.1f")(v) + "×",
     };
     const num = (v) => (v === null || v === undefined || v === "" ? NaN : +v);
-    const col = { "GTA V": "var(--gx-v)", "GTA VI": "var(--gx-vi)" };
+    const col = { "GTA V": "var(--v)", "GTA VI": "var(--vi)" };
+    const op = (j) => (GXS.juego === "ambos" || GXS.juego === j ? 1 : 0.16);
     const okAll = (...ids) => ids.every((id) => dash.data(id).status === "ok");
     const anyErr = (...ids) => ids.some((id) => dash.data(id).status === "error");
     function row(id, pred) { const d = dash.data(id); return d.status === "ok" ? d.data.find(pred) : null; }
@@ -168,6 +310,12 @@
       const r = row(id, pred);
       el.textContent = r ? fmt(num(r[field])) : "—";
       if (dash.data(id).status !== "loading") el.classList.remove("dash-skeleton");
+    }
+    function mark(tag, txt, src, field, where, cls) {
+      const e = document.createElement(tag); e.textContent = txt;
+      if (src) { e.dataset.source = src; e.dataset.field = field; e.dataset.where = where; }
+      if (cls) e.className = cls;
+      return e;
     }
     function placeholder(el, ids) {
       el.replaceChildren();
@@ -182,37 +330,42 @@
           const h = document.createElement("div"); h.className = "gx-tip-h"; h.textContent = head; t.appendChild(h);
           rows.forEach(([c, label, val]) => {
             const r = document.createElement("div"); r.className = "gx-tip-r";
-            const s = document.createElement("i"); s.className = "gx-sw"; s.style.background = c; r.appendChild(s);
+            const s = document.createElement("i"); s.className = "gx-dot"; s.style.background = c; r.appendChild(s);
             const l = document.createElement("span"); l.textContent = label + ": "; r.appendChild(l);
             const b = document.createElement("b"); b.textContent = val; r.appendChild(b);
             t.appendChild(r);
           });
           t.hidden = false;
           const W = el.clientWidth, tw = t.offsetWidth;
-          t.style.left = Math.max(0, Math.min(W - tw, x + 12)) + "px";
-          t.style.top = Math.max(0, y - 10) + "px";
+          t.style.left = Math.max(0, Math.min(W - tw, x + 14)) + "px";
+          t.style.top = Math.max(0, y - 12) + "px";
         },
         hide() { t.hidden = true; },
       };
     }
     function lineChart(el, series, o) {
       el.replaceChildren();
-      const W = Math.max(280, el.clientWidth), H = 280, m = { t: 14, r: 64, b: 38, l: 40 };
+      const W = Math.max(280, el.clientWidth), H = 300, m = { t: 16, r: 66, b: 40, l: 42 };
       const all = series.flatMap((s) => s.points);
       const x = d3.scaleLinear().domain(d3.extent(all, (p) => p.x)).range([m.l, W - m.r]);
       const y = d3.scaleLinear().domain([o.y0 ?? 0, d3.max(all, (p) => p.y) * 1.08]).nice().range([H - m.b, m.t]);
       const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", o.aria);
-      svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickSizeOuter(0));
+      if (o.band) {
+        const [a, b] = o.band.map((v) => Math.max(x.domain()[0], Math.min(x.domain()[1], v)));
+        if (b > a) svg.append("rect").attr("x", x(a)).attr("y", m.t).attr("width", Math.max(2, x(b) - x(a))).attr("height", H - m.t - m.b).style("fill", "var(--gold)").attr("opacity", 0.14);
+      }
+      svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 95))).tickSizeOuter(0));
       svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call((g) => g.select(".domain").remove());
-      svg.append("text").attr("class", "gx-axis-label").attr("x", (m.l + W - m.r) / 2).attr("y", H - 4).attr("text-anchor", "middle").text(o.xLabel);
-      if (o.ref !== undefined) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(o.ref)).attr("y2", y(o.ref)).style("stroke", "var(--cds-chart-reference)");
-      svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--cds-chart-reference)").attr("stroke-dasharray", "4 3");
-      svg.append("text").attr("class", "gx-muted").attr("x", x(0) + 4).attr("y", m.t + 10).text("Lanzamiento");
+      svg.append("text").attr("class", "gx-axl").attr("x", (m.l + W - m.r) / 2).attr("y", H - 4).attr("text-anchor", "middle").text(o.xLabel);
+      if (o.ref !== undefined) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(o.ref)).attr("y2", y(o.ref)).style("stroke", "rgba(255,255,255,.35)").attr("stroke-dasharray", "2 4");
+      svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--gold)").attr("stroke-dasharray", "5 4");
+      svg.append("text").attr("class", "gx-mut").attr("x", x(0) + 5).attr("y", m.t + 11).style("fill", "var(--gold)").text("Lanzamiento");
       const line = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
       series.forEach((s) => {
-        svg.append("path").datum(s.points).attr("fill", "none").attr("stroke-width", 2).style("stroke", s.color).attr("d", line);
+        const g = svg.append("g").attr("opacity", s.op);
+        g.append("path").datum(s.points).attr("fill", "none").attr("stroke-width", 2.4).style("stroke", s.color).attr("d", line);
         const last = s.points[s.points.length - 1];
-        svg.append("text").attr("class", "gx-val").attr("x", x(last.x) + 6).attr("y", y(last.y) + 4).text(s.name);
+        g.append("text").attr("class", "gx-name").attr("x", x(last.x) + 6).attr("y", y(last.y) + 5).style("fill", s.color).text(s.name);
       });
       const tp = tip(el);
       const dot = svg.append("g");
@@ -221,9 +374,10 @@
           const [px, py] = d3.pointer(ev); const xv = x.invert(px);
           const rows = []; dot.selectAll("*").remove();
           series.forEach((s) => {
+            if (s.op < 1) return;
             const p = s.points.reduce((a, b) => (Math.abs(b.x - xv) < Math.abs(a.x - xv) ? b : a));
             if (Math.abs(p.x - xv) > o.snap) return;
-            dot.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 4.5).style("fill", s.color).style("stroke", "var(--color-panel)").attr("stroke-width", 2);
+            dot.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 5).style("fill", s.color).style("stroke", "#160a2b").attr("stroke-width", 2);
             rows.push([s.color, s.name + (p.label ? " · " + p.label : ""), o.fmt(p.y)]);
           });
           if (rows.length) tp.show(px, py, o.head(Math.round(xv)), rows); else tp.hide();
@@ -232,41 +386,41 @@
     }
     function groupedBars(el, cats, groups, o) {
       el.replaceChildren();
-      const W = Math.max(280, el.clientWidth), H = 280, m = { t: 22, r: 8, b: 30, l: 44 };
+      const W = Math.max(280, el.clientWidth), H = 300, m = { t: 24, r: 8, b: 32, l: 46 };
       const vals = groups.flatMap((g) => cats.map((c) => g.values[c.key]).filter((v) => !isNaN(v)));
       const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).nice().range([H - m.b, m.t]);
       const x0 = d3.scaleBand().domain(cats.map((c) => c.key)).range([m.l, W - m.r]).paddingInner(0.22).paddingOuter(0.06);
-      const x1 = d3.scaleBand().domain(groups.map((g) => g.name)).range([0, x0.bandwidth()]).padding(0.08);
+      const x1 = d3.scaleBand().domain(groups.map((g) => g.name)).range([0, x0.bandwidth()]).padding(0.1);
       const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", o.aria);
       const pat = svg.append("defs").append("pattern").attr("id", "gx-hatch-" + o.id).attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-      pat.append("rect").attr("width", 6).attr("height", 6).style("fill", "var(--color-panel)");
-      pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke-width", 2.5).style("stroke", "var(--gx-vi)");
+      pat.append("rect").attr("width", 6).attr("height", 6).style("fill", "#211040");
+      pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke-width", 2.6).style("stroke", "var(--vi)");
+      if (o.sel) svg.append("rect").attr("x", x0(o.sel) - 6).attr("y", m.t - 18).attr("width", x0.bandwidth() + 12).attr("height", H - m.t - m.b + 18).attr("rx", 8).style("fill", "var(--gold)").attr("opacity", 0.12);
       svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.tick).tickSize(-(W - m.l - m.r))).call((g) => g.select(".domain").remove());
       const xa = svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickFormat((k) => cats.find((c) => c.key === k).label).tickSizeOuter(0).tickSize(0));
-      xa.selectAll("text").attr("dy", "1.2em");
-      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).style("stroke", "var(--cds-chart-axis)");
+      xa.selectAll("text").attr("dy", "1.2em").style("fill", (k) => (k === o.sel ? "var(--gold)" : null));
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).style("stroke", "rgba(255,255,255,.35)");
       const tp = tip(el);
       const narrow = x1.bandwidth() < 30;
       cats.forEach((c) => groups.forEach((g) => {
         const v = g.values[c.key], bx = x0(c.key) + x1(g.name), bw = x1.bandwidth();
-        if (isNaN(v)) { if (o.missing) svg.append("text").attr("class", "gx-muted").attr("x", bx + bw / 2).attr("y", y(0) - 6).attr("text-anchor", "middle").text(o.missing); return; }
+        const dim = (o.sel && c.key !== o.sel ? 0.45 : 1) * g.op;
+        if (isNaN(v)) { if (o.missing) svg.append("text").attr("class", "gx-mut").attr("x", bx + bw / 2).attr("y", y(0) - 6).attr("text-anchor", "middle").attr("opacity", g.op).text(o.missing); return; }
         const top = Math.min(y(v), y(0)), h = Math.max(1, Math.abs(y(v) - y(0)));
-        const r = svg.append("rect").attr("x", bx).attr("y", top).attr("width", bw).attr("height", h).attr("rx", 3)
+        svg.append("rect").attr("x", bx).attr("y", top).attr("width", bw).attr("height", h).attr("rx", 4).attr("opacity", dim)
           .style("fill", g.hatch ? `url(#gx-hatch-${o.id})` : g.color).style("stroke", g.hatch ? g.color : "none").attr("stroke-width", g.hatch ? 1.5 : 0);
-        if (!narrow || groups.length <= 2) svg.append("text").attr("class", "gx-val").attr("x", bx + bw / 2).attr("y", v >= 0 ? y(v) - 5 : y(v) + 13).attr("text-anchor", "middle").style("font-size", narrow ? "9.5px" : null).text(o.label(v));
-        svg.append("rect").attr("x", bx).attr("y", m.t).attr("width", bw).attr("height", H - m.t - m.b).attr("fill", "transparent")
+        if (!narrow || groups.length <= 2) svg.append("text").attr("class", "gx-val").attr("opacity", dim).attr("x", bx + bw / 2).attr("y", v >= 0 ? y(v) - 6 : y(v) + 14).attr("text-anchor", "middle").style("font-size", narrow ? "10px" : null).text(o.label(v));
+        svg.append("rect").attr("x", bx).attr("y", m.t).attr("width", bw).attr("height", H - m.t - m.b).attr("fill", "transparent").style("cursor", o.onPick ? "pointer" : null)
           .on("pointermove", (ev) => { const [px, py] = d3.pointer(ev); tp.show(px, py, c.label, [[g.color, g.name, o.fmt(v)]]); })
-          .on("pointerleave", () => tp.hide());
+          .on("pointerleave", () => tp.hide())
+          .on("click", () => o.onPick && o.onPick(c.key));
       }));
     }
-    return { f, num, col, okAll, anyErr, row, setText, placeholder, lineChart, groupedBars };
+    return { f, num, col, op, okAll, anyErr, row, setText, mark, placeholder, lineChart, groupedBars };
   })();
 </script>
 
 <script>
-  // El color de cada juego sigue la paleta del dashboard: GTA V = serie 1, GTA VI = serie 2
-  document.querySelectorAll(".gx").forEach((el) => { el.style.setProperty("--gx-v", dash.colors[0]); el.style.setProperty("--gx-vi", dash.colors[1]); });
-
   dash.calc("ratio_dia1", {
     title: "GTA VI ÷ GTA V, ingresos del primer día en USD de hoy",
     description: "Ingresos del día 1 de GTA VI divididos entre los de GTA V, ambos en USD de nov 2026.",
@@ -277,8 +431,9 @@
     },
   });
 
-  const { f, num, setText } = GX;
+  const { f, num, setText, mark } = GX;
   const is = (j, k, val) => (r) => r.juego === j && r[k] === val;
+  const ESC = { conservador: "Escenario conservador", base: "Escenario base" };
 
   dash.draw("ratio", (el) => {
     const d = dash.data("ratio_dia1");
@@ -288,8 +443,11 @@
   dash.draw("cis-vi", (el) => setText(el, "ausentismo", is("GTA VI", "termino", "call in sick"), "var_vs_8_previas_pct", f.pct));
   dash.draw("kpi-vi01", (el) => setText(el, "ingresos", (r) => r.id_hito === "VI01", "valor_musd_nov2026", f.musd));
   dash.draw("kpi-v01", (el) => setText(el, "ingresos", (r) => r.id_hito === "V01", "valor_musd_nov2026", f.musd));
-  dash.draw("kpi-cons", (el) => setText(el, "proyeccion", (r) => r.tipo === "Escenario conservador", "seis_meses_musd", f.bn));
-  dash.draw("kpi-base", (el) => setText(el, "proyeccion", (r) => r.tipo === "Escenario base", "seis_meses_musd", f.bn));
+  dash.draw("esc-nombre", (el) => { el.textContent = GXS.esc; });
+  dash.draw("kpi-proy", (el) => {
+    const r = GX.row("proyeccion", (r) => r.tipo === ESC[GXS.esc]);
+    el.replaceChildren(r ? mark("span", f.bn(num(r.seis_meses_musd)), "proyeccion", "seis_meses_musd", "tipo=" + ESC[GXS.esc]) : document.createTextNode("—"));
+  });
   dash.draw("kpi-v6m", (el) => setText(el, "proyeccion", (r) => r.juego === "GTA V", "seis_meses_musd", f.musd));
   dash.draw("kpi-cis-vi", (el) => setText(el, "ausentismo", is("GTA VI", "termino", "call in sick"), "var_vs_8_previas_pct", f.pct));
   dash.draw("kpi-cis-yoy", (el) => setText(el, "ausentismo", is("GTA VI", "termino", "call in sick"), "var_vs_anio_anterior_pct", f.pct));
@@ -302,29 +460,69 @@
 
 <script>
   (function () {
-    const { f, num, col, okAll, placeholder, lineChart, groupedBars } = GX;
+    const { f, num, col, op, okAll, placeholder, lineChart, groupedBars, mark } = GX;
     const VENT = [["2_anios_antes", "2 años antes"], ["1_anio_antes", "1 año antes"], ["6_meses_antes", "6 meses antes"], ["mes_lanzamiento", "Mes de lanzamiento"], ["6_meses_despues", "6 meses después"]];
-    const corto = { "2_anios_antes": "−2 años", "1_anio_antes": "−1 año", "6_meses_antes": "−6 meses", "mes_lanzamiento": "Lanzamiento", "6_meses_despues": "+6 meses" };
+    const corto = { "2_anios_antes": "−2 años", "1_anio_antes": "−1 año", "6_meses_antes": "−6 m", "mes_lanzamiento": "Mes", "6_meses_despues": "+6 m" };
+    // Definición fija de los periodos (E1): fechas de inicio y fin por juego
+    const LANZ = { "GTA V": "2013-09-17", "GTA VI": "2026-11-19" };
+    const FECHAS = {
+      "GTA V": { "2_anios_antes": ["2011-09-17", "2012-09-16"], "1_anio_antes": ["2012-09-17", "2013-03-16"], "6_meses_antes": ["2013-03-17", "2013-09-16"], "mes_lanzamiento": ["2013-09-17", "2013-10-17"], "6_meses_despues": ["2013-10-18", "2014-03-17"] },
+      "GTA VI": { "2_anios_antes": ["2024-11-19", "2025-11-18"], "1_anio_antes": ["2025-11-19", "2026-05-18"], "6_meses_antes": ["2026-05-19", "2026-11-18"], "mes_lanzamiento": ["2026-11-19", "2026-12-17"] },
+    };
+    const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    const fecha = (s) => { const [a, m, d] = s.split("-"); return `${+d} ${MES[+m - 1]} ${a}`; };
+    const dias = (j, s) => Math.round((Date.UTC(...s.split("-").map((v, i) => +v - (i === 1 ? 1 : 0))) - Date.UTC(...LANZ[j].split("-").map((v, i) => +v - (i === 1 ? 1 : 0)))) / 864e5);
+
+    // Controles: guardan la elección y vuelven a dibujar lo que depende de ella
+    const DEP = { juego: ["g-exceso", "g-trayectoria", "g-ingresos", "g-cis", "g-interes", "v-detalle"], vent: ["v-detalle", "g-exceso", "g-trayectoria"], esc: ["esc-nombre", "kpi-proy", "g-ingresos", "ing-otro"] };
+    window.GXset = (k, v) => {
+      GXS[k] = v;
+      document.querySelectorAll(`[data-ctl="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === v)));
+      (DEP[k] || []).forEach((n) => dash.draw(n));
+    };
+    document.querySelectorAll("[data-ctl]").forEach((b) => b.addEventListener("click", () => GXset(b.dataset.ctl, b.dataset.val)));
+
+    dash.draw("v-detalle", (el) => {
+      if (!okAll("retornos")) return placeholder(el, ["retornos"]);
+      const rows = dash.data("retornos").data, k = GXS.vent;
+      el.replaceChildren(...["GTA V", "GTA VI"].map((j) => {
+        const c = document.createElement("div"); c.className = "gx-det-c" + (j === "GTA VI" ? " vi" : "") + (op(j) < 1 ? " dim" : "");
+        const h = document.createElement("p"); h.className = "gx-det-h"; h.textContent = j + " · " + VENT.find((v) => v[0] === k)[1]; c.appendChild(h);
+        const fr = FECHAS[j][k], r = rows.find((r) => r.juego === j && r.ventana === k);
+        const fp = document.createElement("p"); fp.className = "gx-det-f"; fp.textContent = fr ? fecha(fr[0]) + " – " + fecha(fr[1]) : "Todavía no ocurre"; c.appendChild(fp);
+        if (!r) { const n = document.createElement("p"); n.className = "gx-det-na"; n.textContent = "Este periodo aún no existe: termina en mayo de 2027."; c.appendChild(n); return c; }
+        const w = `juego=${j}&ventana=${k}`, ex = num(r.exceso_pp);
+        c.appendChild(mark("p", f.pp(ex), "retornos", "exceso_pp", w, "gx-det-n"));
+        const rr = document.createElement("div"); rr.className = "gx-det-r";
+        [["TTWO", "retorno_ttwo_pct", f.pct], ["S&P 500", "retorno_sp500_pct", f.pct], ["Días de bolsa", "dias_bolsa", f.n0]].forEach(([l, fld, fm]) => {
+          const s = document.createElement("span"); s.textContent = l + " ";
+          s.appendChild(mark("b", fm(num(r[fld])), "retornos", fld, w)); rr.appendChild(s);
+        });
+        c.appendChild(rr);
+        return c;
+      }));
+    });
 
     dash.draw("g-exceso", (el) => {
       if (!okAll("retornos")) return placeholder(el, ["retornos"]);
       const rows = dash.data("retornos").data;
-      const narrow = el.clientWidth < 520;
+      const narrow = el.clientWidth < 760;
       const cats = VENT.map(([k, l]) => ({ key: k, label: narrow ? corto[k] : l }));
-      const groups = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], values: Object.fromEntries(VENT.map(([k]) => {
+      const groups = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j), values: Object.fromEntries(VENT.map(([k]) => {
         const r = rows.find((r) => r.juego === j && r.ventana === k); return [k, r ? num(r.exceso_pp) : NaN];
       })) }));
-      groupedBars(el, cats, groups, { id: "ex", aria: "Barras agrupadas del retorno de TTWO menos el S&P 500 por periodo, para GTA V y GTA VI",
-        tick: (v) => f.n0(v), label: (v) => (v > 0 ? "+" : "") + f.n1(v), fmt: f.pp, missing: "aún no existe" });
+      groupedBars(el, cats, groups, { id: "ex", sel: GXS.vent, onPick: (k) => GXset("vent", k), aria: "Barras agrupadas del retorno de TTWO menos el S&P 500 por periodo, para GTA V y GTA VI",
+        tick: (v) => f.n0(v), label: (v) => (v > 0 ? "+" : "") + f.n1(v), fmt: f.pp, missing: "aún no" });
     });
 
     dash.draw("g-trayectoria", (el) => {
       if (!okAll("ttwo")) return placeholder(el, ["ttwo"]);
-      const rows = dash.data("ttwo").data;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j],
+      const rows = dash.data("ttwo").data, k = GXS.vent;
+      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.dias_desde_lanzamiento), y: num(r.indice_base100), label: r.fecha })).sort((a, b) => a.x - b.x) }));
+      const rng = ["GTA V", "GTA VI"].filter((j) => FECHAS[j][k] && op(j) === 1).flatMap((j) => FECHAS[j][k].map((s) => dias(j, s)));
       lineChart(el, series, { aria: "Líneas del índice de precio de TTWO por días desde el lanzamiento para GTA V y GTA VI", xLabel: "Días desde el lanzamiento",
-        y0: 40, ref: 100, snap: 6, fmt: f.n1, head: (d) => (d >= 0 ? "Día +" : "Día ") + d });
+        y0: 40, ref: 100, snap: 6, fmt: f.n1, band: rng.length ? [d3.min(rng), d3.max(rng)] : null, head: (d) => (d >= 0 ? "Día +" : "Día ") + d });
     });
 
     dash.draw("g-ingresos", (el) => {
@@ -332,19 +530,28 @@
       const rows = dash.data("proyeccion").data;
       const cats = [{ key: "dia1_musd", label: "Día 1" }, { key: "mes1_musd", label: "Mes 1" }, { key: "seis_meses_musd", label: "6 meses" }];
       const pick = (t) => rows.find((r) => r.tipo === t);
+      const cons = GXS.esc === "conservador";
       const groups = [
-        { name: "GTA V · real / estimado", color: col["GTA V"], r: pick("Real / estimado") },
-        { name: "GTA VI · escenario conservador", color: col["GTA VI"], hatch: true, r: pick("Escenario conservador") },
-        { name: "GTA VI · escenario base", color: col["GTA VI"], r: pick("Escenario base") },
+        { name: "GTA V · real / estimado", color: col["GTA V"], op: op("GTA V"), r: pick("Real / estimado") },
+        { name: "GTA VI · escenario " + GXS.esc, color: col["GTA VI"], op: op("GTA VI"), hatch: cons, r: pick(cons ? "Escenario conservador" : "Escenario base") },
       ].map((g) => ({ ...g, values: Object.fromEntries(cats.map((c) => [c.key, g.r ? num(g.r[c.key]) : NaN])) }));
-      groupedBars(el, cats, groups, { id: "ing", aria: "Barras de ingresos acumulados en el día 1, mes 1 y 6 meses: GTA V real y dos escenarios de GTA VI",
+      groupedBars(el, cats, groups, { id: "ing", aria: "Barras de ingresos acumulados en el día 1, mes 1 y 6 meses: GTA V real y el escenario elegido de GTA VI",
         tick: (v) => f.n0(v / 1000), label: (v) => f.n1(v / 1000), fmt: f.musd });
+    });
+
+    dash.draw("ing-otro", (el) => {
+      const otro = GXS.esc === "conservador" ? "base" : "conservador";
+      const r = GX.row("proyeccion", (r) => r.tipo === (otro === "base" ? "Escenario base" : "Escenario conservador"));
+      if (!r) { el.textContent = "—"; return; }
+      el.replaceChildren(document.createTextNode(`Con el escenario ${otro}, GTA VI llegaría a `),
+        mark("b", f.bn(num(r.seis_meses_musd)), "proyeccion", "seis_meses_musd", "tipo=" + r.tipo),
+        document.createTextNode(" a los 6 meses."));
     });
 
     dash.draw("g-cis", (el) => {
       if (!okAll("serie_cis")) return placeholder(el, ["serie_cis"]);
       const rows = dash.data("serie_cis").data;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j],
+      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.semanas_desde_lanzamiento), y: num(r.interes), label: "sem. del " + r.semana })).sort((a, b) => a.x - b.x) }));
       lineChart(el, series, { aria: "Líneas del interés semanal en call in sick en EE. UU. para GTA V y GTA VI, de 26 semanas antes a 4 después", xLabel: "Semanas desde el lanzamiento",
         y0: 0, snap: 0.5, fmt: f.n0, head: (d) => (d === 0 ? "Semana del lanzamiento" : (d > 0 ? "Semana +" : "Semana ") + d) });
@@ -353,7 +560,7 @@
     dash.draw("g-interes", (el) => {
       if (!okAll("serie_interes")) return placeholder(el, ["serie_interes"]);
       const rows = dash.data("serie_interes").data;
-      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j],
+      const series = ["GTA V", "GTA VI"].map((j) => ({ name: j, color: col[j], op: op(j),
         points: rows.filter((r) => r.juego === j).map((r) => ({ x: num(r.meses_desde_lanzamiento), y: num(r.interes), label: r.mes })).sort((a, b) => a.x - b.x) }));
       lineChart(el, series, { aria: "Líneas del interés global mensual por GTA 5 y GTA 6, de 24 meses antes a 6 después de cada lanzamiento", xLabel: "Meses desde el lanzamiento",
         y0: 0, snap: 0.5, fmt: f.n0, head: (d) => (d === 0 ? "Mes del lanzamiento" : (d > 0 ? "Mes +" : "Mes ") + d) });
