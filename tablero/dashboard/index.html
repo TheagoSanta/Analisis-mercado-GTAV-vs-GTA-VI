@@ -253,6 +253,21 @@
   .gx-ficha h3 { margin-bottom: 8px; }
   details.gx-in, .gx-band > details { position: relative; }
   .t-ambos .gx-sec h2 em { text-shadow: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
+
+  /* ===== Ambos: degradado de los dos juegos + mapas, sin personajes ===== */
+  .gx-map { display: none; }
+  .t-ambos .gx-bgl-v, .t-ambos .gx-bgl-vi { display: none; }
+  .t-ambos .gx-bgl { isolation: isolate; background:
+      radial-gradient(60% 80% at 8% 20%, rgba(126,217,87,.30), rgba(126,217,87,0) 70%),
+      radial-gradient(60% 80% at 92% 80%, rgba(255,61,139,.34), rgba(255,61,139,0) 70%),
+      linear-gradient(115deg, #0d3418 0%, #13261a 28%, #17152c 52%, #3a1650 76%, #6d1d5e 100%); }
+  .t-ambos .gx-map { display: block; position: absolute; top: 0; height: 100%; width: 50%; object-fit: cover; mix-blend-mode: screen; opacity: .26; inset: auto; }
+  .t-ambos .gx-map-v { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+  .t-ambos .gx-map-vi { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent); mask-image: linear-gradient(270deg, #000 55%, transparent); }
+  .t-ambos .gx-map { height: 170%; opacity: .40; }
+  #ficha .gx-map { top: 0; } #mercado .gx-map { top: -35%; } #ingresos .gx-map { top: -70%; } #sociedad .gx-map { top: -50%; }
+  #mercado .gx-map-v, #sociedad .gx-map-v { object-position: 35% 50%; } #ingresos .gx-map-vi { object-position: 70% 50%; }
+  .t-ambos .gx-bgl::after { background: linear-gradient(180deg, rgba(11,11,18,.80) 0%, rgba(11,11,18,0) 14%, rgba(11,11,18,0) 86%, rgba(11,11,18,.80) 100%); }
 </style>
 
 <div class="gx t-ambos" data-read lang="es">
@@ -356,7 +371,7 @@
   </div>
 
   <section class="gx-band gx-sec" id="ficha">
-    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/b0a42fea07c4b27d2e430bf96f28c2eb" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/5dac4192354866dabe8441890459f9fb" alt="" loading="lazy"></div>
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/b0a42fea07c4b27d2e430bf96f28c2eb" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/5dac4192354866dabe8441890459f9fb" alt="" loading="lazy"><img class="gx-map gx-map-v" src="/_blob/0d9ff61b2505ad35bdf3c7e44c5e55a4" alt="" loading="lazy"><img class="gx-map gx-map-vi" src="/_blob/f2bb1317ffe243fee6d0880face72871" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">Ficha técnica</p>
       <h2 class="x-ambos">Ficha de cada juego, <em>lado a lado</em></h2>
@@ -397,7 +412,7 @@
   </section>
 
   <section class="gx-band gx-sec gx-alt" id="mercado">
-    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/51ba57f148726ade60c363c371df2b7a" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/9bda47c2628359966a12be4134081fca" alt="" loading="lazy"></div>
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/51ba57f148726ade60c363c371df2b7a" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/9bda47c2628359966a12be4134081fca" alt="" loading="lazy"><img class="gx-map gx-map-v" src="/_blob/0d9ff61b2505ad35bdf3c7e44c5e55a4" alt="" loading="lazy"><img class="gx-map gx-map-vi" src="/_blob/f2bb1317ffe243fee6d0880face72871" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">La bolsa</p>
       <h2 class="x-ambos">Mercado: la bolsa no premia el <em>mes</em> del lanzamiento</h2>
@@ -433,7 +448,7 @@
   </section>
 
   <section class="gx-band gx-sec" id="ingresos">
-    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/d0bbbe0dfd0e836b646aa85e6a156994" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/8b573e71b1eb40b144663b3a5c58afa0" alt="" loading="lazy"></div>
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/d0bbbe0dfd0e836b646aa85e6a156994" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/8b573e71b1eb40b144663b3a5c58afa0" alt="" loading="lazy"><img class="gx-map gx-map-v" src="/_blob/0d9ff61b2505ad35bdf3c7e44c5e55a4" alt="" loading="lazy"><img class="gx-map gx-map-vi" src="/_blob/f2bb1317ffe243fee6d0880face72871" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">Los ingresos</p>
       <h2 class="x-ambos">Ingresos: GTA VI es <em>3 veces</em> GTA V, no 5</h2>
@@ -460,7 +475,7 @@
   </section>
 
   <section class="gx-band gx-sec gx-alt" id="sociedad">
-    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/2e6b6ee714cf8bbacde7b76706d42507" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/15c818ed45a77528009433418ebdbba1" alt="" loading="lazy"></div>
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/2e6b6ee714cf8bbacde7b76706d42507" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/15c818ed45a77528009433418ebdbba1" alt="" loading="lazy"><img class="gx-map gx-map-v" src="/_blob/0d9ff61b2505ad35bdf3c7e44c5e55a4" alt="" loading="lazy"><img class="gx-map gx-map-vi" src="/_blob/f2bb1317ffe243fee6d0880face72871" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">La gente</p>
       <h2 class="x-ambos">Sociedad: más expectativa y un pico de <em>"call in sick"</em></h2>
