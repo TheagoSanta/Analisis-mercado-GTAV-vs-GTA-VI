@@ -293,6 +293,14 @@
   .gx-frase-q b { color: #fff; }
   .gx-frase-n { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
   .t-ambos .gx-bgl .gx-map-v { left: 0; right: auto; } .t-ambos .gx-bgl .gx-map-vi { right: 0; left: auto; opacity: .55; }
+
+  .gx-ficha dd.gx-exp { grid-column: 1 / -1; background: rgba(255,255,255,.05); border-top: 0; border-radius: 10px; padding: 9px 12px; margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .gx-ficha dd.gx-exp b { font-family: inherit; font-size: inherit; color: #fff; font-weight: 600; letter-spacing: 0; }
+
+  .gx-mini { display: block; width: 100%; max-width: 460px; height: auto; margin: 12px 0 4px; overflow: visible; }
+  .gx-mini-l { fill: var(--muted); font-size: 12px; font-family: var(--cond); font-weight: 600; letter-spacing: .04em; }
+  .gx-mini-v { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gx-det-t { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); border-top: 1px solid var(--line); padding-top: 10px; }
 </style>
 
 <div class="gx t-ambos" data-read lang="es">
@@ -414,7 +422,9 @@
           <dt>Copias</dt><dd><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V05" data-fmt="mill">—</b> <span class="gx-q">a los 240 días · <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V03" data-fmt="mill">—</b> a los 42</span></dd>
           <dt>Ingresos a 6 meses</dt><dd><b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="juego=GTA V" data-fmt="musd">—</b> <span class="gx-q">real / estimado</span></dd>
           <dt>Interés en su mes</dt><dd><b data-draw="fv" data-source="interes_ventanas" data-field="interes_promedio" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="n0">—</b> <span class="gx-q">de 100 (Google Trends)</span></dd>
+          <dd class="gx-exp"><b>¿Qué significa?</b> Mide cuánto se buscó el juego en Google. 100 es el mes con más búsquedas de toda la comparación; 44 es menos de la mitad de ese máximo. Seis meses antes de salir estaba en 3, así que la atención se multiplicó unas 13 veces en el mes del lanzamiento.</dd>
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
+          <dd class="gx-exp"><b>¿Qué significa?</b> Ese mes la acción de Take-Two subió 0,9 % y el mercado (S&amp;P 500) subió 1,7 %. La resta da −0,8 puntos: la acción quedó un poco por debajo. Con 100 USD invertidos, se ganaba unos 0,80 USD menos que invirtiendo en el mercado.</dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
       </div>
@@ -428,7 +438,9 @@
           <dt>Copias</dt><dd><b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=VI02" data-fmt="mill">—</b> <span class="gx-q">en preventa</span></dd>
           <dt>Ingresos a 6 meses</dt><dd><b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario conservador" data-fmt="musd">—</b> <span class="gx-q">a</span> <b data-draw="fv" data-source="proyeccion" data-field="seis_meses_musd" data-where="tipo=Escenario base" data-fmt="musd">—</b> <span class="gx-q">escenarios</span></dd>
           <dt>Interés en su mes</dt><dd><b data-draw="fv" data-source="interes_ventanas" data-field="interes_promedio" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="n0">—</b> <span class="gx-q">de 100 (Google Trends)</span></dd>
+          <dd class="gx-exp"><b>¿Qué significa?</b> Mide cuánto se buscó el juego en Google. 100 es el máximo posible: el mes del lanzamiento fue el de más búsquedas de toda la comparación. Seis meses antes estaba en 7, así que la atención se multiplicó unas 14 veces.</dd>
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
+          <dd class="gx-exp"><b>¿Qué significa?</b> Ese mes la acción de Take-Two bajó 3,4 % y el mercado (S&amp;P 500) bajó 2,8 %. La resta da −0,6 puntos: la acción cayó un poco más que el mercado. Con 100 USD invertidos, se perdían unos 0,60 USD más que invirtiendo en el mercado.</dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
       </div>
@@ -798,6 +810,7 @@
     dash.draw("v-detalle", (el) => {
       if (!okAll("retornos")) return placeholder(el, ["retornos"]);
       const rows = dash.data("retornos").data, k = GXS.vent;
+      const escala = (d3.max(rows.filter((r) => r.ventana === k && GX.games().includes(r.juego)).flatMap((r) => [r.retorno_ttwo_pct, r.retorno_sp500_pct, r.exceso_pp].map((v) => Math.abs(num(v))))) || 1);
       el.replaceChildren(...GX.games().map((j) => {
         const c = document.createElement("div"); c.className = "gx-det-c" + (j === "GTA VI" ? " vi" : "") + (op(j) < 1 ? " dim" : "");
         const h = document.createElement("p"); h.className = "gx-det-h"; h.textContent = j + " · " + VENT.find((v) => v[0] === k)[1]; c.appendChild(h);
@@ -812,9 +825,33 @@
           s.appendChild(mark("b", fm(num(r[fld])), "retornos", fld, w)); rr.appendChild(s);
         });
         c.appendChild(rr);
+        const a = num(r.retorno_ttwo_pct), b = num(r.retorno_sp500_pct);
+        c.appendChild(miniBarras([["TTWO", a, col[j], 1], ["S&P 500", b, "var(--muted)", 1], ["Diferencia", ex, col[j], 0]], escala, f.pct, f.pp));
+        const verbo = (v) => (v >= 0 ? "ganó " : "perdió ") + f.n1(Math.abs(v)) + " %";
+        const t = document.createElement("p"); t.className = "gx-det-t";
+        t.textContent = "Del " + fecha(fr[0]) + " al " + fecha(fr[1]) + ", la acción de Take-Two " + verbo(a) + " y el mercado (S&P 500) " + verbo(b) + ". " +
+          (Math.abs(ex) < 0.05 ? "Rindieron prácticamente igual." : "La acción rindió " + f.n1(Math.abs(ex)) + " puntos " + (ex < 0 ? "menos" : "más") + " que el mercado.") +
+          " Con 100 USD invertidos, la acción terminaba en " + (100 + a).toFixed(2).replace(".", ",") + " USD y el mercado en " + (100 + b).toFixed(2).replace(".", ",") + " USD.";
+        c.appendChild(t);
         return c;
       }));
     });
+
+    function miniBarras(filas, m, fmt, fmtDif) {
+      const W = 380, rowH = 26, H = filas.length * rowH + 4, lw = 84, half = (W - lw) / 2, x0 = lw + half, usable = half - 62;
+      const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("class", "gx-mini").attr("role", "img")
+        .attr("aria-label", filas.map(([l, v]) => l + " " + (l === "Diferencia" ? fmtDif(v) : fmt(v))).join(", "));
+      svg.append("line").attr("x1", x0).attr("x2", x0).attr("y1", 0).attr("y2", H).style("stroke", "rgba(255,255,255,.35)");
+      filas.forEach(([l, v, c, lleno], i) => {
+        const y = i * rowH + 4, w = Math.max(2, Math.abs(v) / m * usable), x = v >= 0 ? x0 : x0 - w;
+        svg.append("text").attr("x", 0).attr("y", y + 14).attr("class", "gx-mini-l").text(l);
+        const rc = svg.append("rect").attr("x", x).attr("y", y + 2).attr("width", w).attr("height", rowH - 10).attr("rx", 3);
+        if (lleno) rc.style("fill", c); else rc.style("fill", "none").style("stroke", c).style("stroke-width", 2).style("stroke-dasharray", "4 3");
+        const tx = v >= 0 ? x + w + 5 : x - 5;
+        svg.append("text").attr("x", tx).attr("y", y + 14).attr("text-anchor", v >= 0 ? "start" : "end").attr("class", "gx-mini-v").text(l === "Diferencia" ? fmtDif(v) : fmt(v));
+      });
+      return svg.node();
+    }
 
     dash.draw("g-exceso", (el) => {
       if (!okAll("retornos")) return placeholder(el, ["retornos"]);
