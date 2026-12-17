@@ -1,0 +1,37 @@
+﻿id_evento,categoria,indicador,valor,unidad,fuente,estado
+GTAV,Ventas,Ingresos del día 1,1148.1,M USD nov 2026,Take-Two (SEC),Verificado
+GTAV,Ventas,Ingresos de los 3 primeros días,1435.2,M USD nov 2026,Take-Two (SEC),Verificado
+GTAV,Ventas,Copias a los 42 días,29.0,millones,Take-Two (SEC),Fecha exacta pendiente
+GTAV,Ventas,Copias a los 240 días,33.0,millones,Take-Two (SEC),Fecha exacta pendiente
+GTAV,Ventas,Ingresos a 6 meses,2816.0,M USD nov 2026,Copias reportadas × precio,Real / estimado
+GTAV,Precio,Precio estándar (de su época),59.99,USD,Prensa (PlayStation Store),Verificado
+GTAV,Precio,Precio estándar en USD de hoy,86.09,USD nov 2026,"Ajuste CPI × 1,4352",Verificado
+GTAVI,Ventas,Ingresos del día 1,3790.0,M USD nov 2026,Take-Two citado por prensa,Pendiente de verificar en 8-K
+GTAVI,Ventas,Copias vendidas en preventa,32.5,millones,Take-Two citado por prensa,Pendiente de verificar
+GTAVI,Ventas,Ingresos a 6 meses · escenario conservador,5343.0,M USD nov 2026,Escenario con la curva de GTA V,"Escenario, no predicción"
+GTAVI,Ventas,Ingresos a 6 meses · escenario base,9294.0,M USD nov 2026,Escenario con la curva de GTA V,"Escenario, no predicción"
+GTAVI,Precio,Precio estándar,79.99,USD,Game Informer,Verificado
+GTAVI,Precio,Precio Ultimate Edition,99.99,USD,Game Informer,Verificado
+GTAV,Bolsa,TTWO menos S&P 500 · mes del lanzamiento,-0.78,pp,Yahoo Finance,Verificado
+GTAV,Bolsa,Volumen de TTWO la semana del lanzamiento,3.28,veces lo normal,Yahoo Finance,Verificado
+GTAV,Bolsa,Retorno de TTWO el día del lanzamiento,-2.02,%,Yahoo Finance,Verificado
+GTAV,Atención,Interés en Google en su mes (consulta GTA 5 vs GTA 6),44.0,0-100,Google Trends,Verificado
+GTAV,Trabajo,"""call in sick"" EE. UU. · semana del lanzamiento vs 8 previas",1.5,%,Google Trends,"Búsqueda, no ausencia real"
+GTAV,Trabajo,"""call in sick"" EE. UU. · vs misma semana del año anterior",-19.4,%,Google Trends,"Búsqueda, no ausencia real"
+GTAVI,Bolsa,TTWO menos S&P 500 · mes del lanzamiento,-0.58,pp,Yahoo Finance,Verificado
+GTAVI,Bolsa,Volumen de TTWO la semana del lanzamiento,2.35,veces lo normal,Yahoo Finance,Verificado
+GTAVI,Bolsa,Retorno de TTWO el día del lanzamiento,-3.67,%,Yahoo Finance,Verificado
+GTAVI,Atención,Interés en Google en su mes (consulta GTA 5 vs GTA 6),100.0,0-100,Google Trends,Verificado
+GTAVI,Trabajo,"""call in sick"" EE. UU. · semana del lanzamiento vs 8 previas",31.9,%,Google Trends,"Búsqueda, no ausencia real"
+GTAVI,Trabajo,"""call in sick"" EE. UU. · vs misma semana del año anterior",76.5,%,Google Trends,"Búsqueda, no ausencia real"
+GTAVI,Atención,Interés en Google en su mes (consulta con Mundial y Endgame),22.0,0-100,Google Trends,Verificado
+MUNDIAL26,Atención,Interés en Google en su mes (consulta con GTA 6 y Endgame),100.0,0-100,Google Trends,Solo búsquedas en inglés
+MUNDIAL26,Trabajo,"""call in sick"" EE. UU. · semana inaugural vs 8 previas",-4.0,%,Google Trends,"Búsqueda, no ausencia real"
+MUNDIAL26,Escala,"Espectadores en estadios (104 partidos, 39 días)",6.81,millones,FIFA citado por prensa,Cifra de prensa
+MUNDIAL26,Bolsa,Empresa vs S&P 500,,,,No aplica: la FIFA no cotiza
+ENDGAME,Ventas,Taquilla del fin de semana de estreno (3 días),1608.0,M USD nov 2026,"Box Office Mojo / Disney; CPI × 1,315",Verificado
+ENDGAME,Ventas,Taquilla total en cines,3679.0,M USD nov 2026,"Box Office Mojo; CPI × 1,315",Verificado
+ENDGAME,Bolsa,Disney menos S&P 500 · mes del estreno,-1.22,pp,Yahoo Finance,Verificado
+ENDGAME,Bolsa,Disney menos S&P 500 · 6 meses después,-8.54,pp,Yahoo Finance,Verificado
+ENDGAME,Atención,Interés en Google en su mes (consulta con GTA 6 y Mundial),5.0,0-100,Google Trends,Verificado
+ENDGAME,Trabajo,"""call in sick"" EE. UU. · semana del estreno vs 8 previas",-3.2,%,Google Trends (otra consulta),"Búsqueda, no ausencia real"

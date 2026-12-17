@@ -1,0 +1,10 @@
+﻿id_evento,serie,punto,orden_punto,valor_musd_nov2026,es_escenario
+GTAV,Real / estimado,Día 1,1,1148.0,False
+GTAV,Real / estimado,Mes 1,2,2497.0,False
+GTAV,Real / estimado,6 meses,3,2816.0,False
+GTAVI,Escenario base,Día 1,1,3790.0,False
+GTAVI,Escenario base,Mes 1,2,8242.0,True
+GTAVI,Escenario base,6 meses,3,9294.0,True
+GTAVI,Escenario conservador,Día 1,1,3790.0,False
+GTAVI,Escenario conservador,Mes 1,2,4738.0,True
+GTAVI,Escenario conservador,6 meses,3,5343.0,True

@@ -50,9 +50,11 @@ proyecto-gta/
 │   ├── ind*.csv, serie_*.csv             ← datos que lee el tablero
 │   ├── eventos_*.csv                     ← datos de las pestañas Mundial y Endgame
 │   ├── graficos/                         ← 8 gráficos PNG
+│   ├── powerbi/                          ← 10 tablas para Power BI o Google Sheets (E6) y su LEEME
 │   └── dashboard/                        ← tablero web (E6)
 ├── scripts/descargar_datos.py            ← vuelve a descargar las fuentes (a otra carpeta)
 ├── scripts/descargar_eventos.py          ← igual, para los datos del Mundial y de Endgame
+├── scripts/exportar_powerbi.py           ← arma tablero/powerbi/ desde los CSV del tablero
 └── docs/                    ← fichas E1, E2, E4, E5, E7, E8 y E10
 ```
 
@@ -63,7 +65,7 @@ proyecto-gta/
 | E3 Consultas SQL | `sql/` (`E3_consultas.md` explica las dos consultas) |
 | E4 Limpieza | `datos/`, `notebooks/01_limpieza.ipynb`, `docs/E4_bitacora.md` |
 | E5 Indicadores | `docs/E5_indicadores.md`, `notebooks/02_indicadores_y_graficos.ipynb` |
-| E6 Tablero | `tablero/` (mejora elegida: tablero web con tarjetas, filtros y tooltips, más dos pestañas de comparación con eventos ajenos) |
+| E6 Tablero | `tablero/` (mejora elegida: tablero web con tarjetas, filtros y tooltips, más dos pestañas de comparación con eventos ajenos). Tablas listas para Power BI o Google Sheets en `tablero/powerbi/` |
 | E7 Reconciliación | `docs/E7_reconciliacion.md`, `docs/E7_tabla_reconciliacion.csv`, `notebooks/03_reconciliacion.ipynb` |
 | E8 Interpretación | `docs/E8_interpretacion.md` |
 | E9 Portafolio | este README y la versión `v1.0` |

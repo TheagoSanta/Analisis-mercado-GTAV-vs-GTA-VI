@@ -1,0 +1,5 @@
+﻿id_evento,evento,tipo,fecha_evento,empresa,ticker,cotiza_en_bolsa,color_hex
+GTAV,GTA V,Videojuego,2013-09-17,Take-Two Interactive,TTWO,True,#7ed957
+GTAVI,GTA VI,Videojuego,2026-11-19,Take-Two Interactive,TTWO,True,#ff3d8b
+MUNDIAL26,Mundial 2026,Torneo deportivo,2026-06-11,FIFA (no cotiza en bolsa),,False,#38c8f0
+ENDGAME,Avengers: Endgame,Película,2019-04-26,The Walt Disney Company,DIS,True,#ffb02e
