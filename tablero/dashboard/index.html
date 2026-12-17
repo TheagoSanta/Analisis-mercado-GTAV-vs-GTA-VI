@@ -220,6 +220,39 @@
   .gx-table td.num:nth-child(3) { color: var(--title); }
   .gx-wm-v { box-shadow: 4px 4px 0 var(--v); }
   @media (max-width: 600px) { .gx-top span { display: none; } .gx-hero { flex-direction: column; } .gx-credit { position: relative; top: auto; right: auto; align-self: flex-end; margin: 0 0 10px; } .gx-gal img { aspect-ratio: 4 / 5; } .gx-gal figcaption { font-size: 14px; padding: 26px 8px 8px; } }
+
+  /* ===== Fotos como fondo de cada sección, con tinte de color del juego ===== */
+  .gx { --panel-rgb: 21, 21, 31; } .gx.t-vi { --panel-rgb: 22, 20, 48; } .gx.t-v { --panel-rgb: 16, 20, 16; }
+  .gx-sec { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .gx-alt { background: var(--bg); }
+  .gx-bgl { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .gx-bgl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .t-v .gx-bgl-vi, .t-vi .gx-bgl-v { display: none; }
+  .t-ambos .gx-bgl-v { clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%); object-position: 30% 30%; }
+  .t-ambos .gx-bgl-vi { clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%); object-position: 70% 30%; }
+  .gx-bgl::after { content: ""; position: absolute; inset: 0; }
+  .t-vi .gx-bgl::after { background:
+      linear-gradient(180deg, rgba(12,13,27,.85) 0%, rgba(12,13,27,0) 14%, rgba(12,13,27,0) 86%, rgba(12,13,27,.85) 100%),
+      linear-gradient(160deg, rgba(58,30,110,.80) 0%, rgba(120,40,120,.62) 45%, rgba(230,90,110,.50) 80%, rgba(255,150,90,.45) 100%); }
+  .t-v .gx-bgl::after { background:
+      linear-gradient(180deg, rgba(11,11,11,.85) 0%, rgba(11,11,11,0) 14%, rgba(11,11,11,0) 86%, rgba(11,11,11,.85) 100%),
+      linear-gradient(160deg, rgba(8,30,12,.84) 0%, rgba(25,70,30,.62) 50%, rgba(120,150,40,.45) 100%); }
+  .t-ambos .gx-bgl::after { background:
+      linear-gradient(180deg, rgba(11,11,18,.85) 0%, rgba(11,11,18,0) 14%, rgba(11,11,18,0) 86%, rgba(11,11,18,.85) 100%),
+      linear-gradient(90deg, rgba(10,40,16,.82) 0%, rgba(30,70,35,.62) 40%, rgba(110,35,110,.62) 60%, rgba(70,25,95,.82) 100%); }
+  .gx-sec h2, .gx-sec .gx-eyebrow { text-shadow: 0 2px 18px rgba(0,0,0,.75), 0 1px 2px rgba(0,0,0,.6); }
+  .gx-sec .gx-sec-p { text-shadow: 0 1px 12px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.8); }
+  .t-vi .gx-sec-p { color: #ffc0d6; }
+  .gx-sec .gx-card, .gx-sec .gx-det-c { background: rgba(var(--panel-rgb), .80); border-color: rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+  .t-vi .gx-sec .gx-card { box-shadow: 0 20px 50px rgba(40,10,60,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+  .gx-sec .gx-eyebrow { color: #fff; }
+  .t-vi .gx-sec .gx-eyebrow { color: #ffd6a8; } .t-v .gx-sec .gx-eyebrow { color: #9cf27a; }
+  .gx.t-v { --card-grad: linear-gradient(165deg, #2c6a2a 0%, #183f1a 50%, #0f1a0f 100%); }
+  .gx.t-ambos { --card-grad: linear-gradient(120deg, #22502a 0%, #262046 55%, #6a2a66 100%); }
+  .gx-ficha h3 { margin-bottom: 8px; }
+  details.gx-in, .gx-band > details { position: relative; }
+  .t-ambos .gx-sec h2 em { text-shadow: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
 </style>
 
 <div class="gx t-ambos" data-read lang="es">
@@ -323,6 +356,7 @@
   </div>
 
   <section class="gx-band gx-sec" id="ficha">
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/b0a42fea07c4b27d2e430bf96f28c2eb" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/5dac4192354866dabe8441890459f9fb" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">Ficha técnica</p>
       <h2 class="x-ambos">Ficha de cada juego, <em>lado a lado</em></h2>
@@ -343,11 +377,6 @@
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
-        <div class="gx-gal">
-          <figure><img src="/_blob/ee59e20797d608c8d1fac254957bac3a" alt="Franklin, Michael y Trevor" loading="lazy"><figcaption>Franklin, Michael y Trevor</figcaption></figure>
-          <figure><img src="/_blob/1d8e972a3fa7584a80371c1068c286ce" alt="Michael en Los Santos" loading="lazy"><figcaption>Michael en Los Santos</figcaption></figure>
-          <figure><img src="/_blob/35367359d51b643e8f2b1a1e9f8c9fbc" alt="Mapa de Los Santos" loading="lazy"><figcaption>Mapa de Los Santos</figcaption></figure>
-        </div>
       </div>
       <div class="gx-card gx-ficha s-vi" id="ficha-vi" data-embeddable>
         <h3><img class="gx-logo gx-logo-vi" src="/_blob/46004c85822e28503ddbb200789eed68" alt="GTA VI"><span>Vice City · 2026</span></h3>
@@ -362,17 +391,13 @@
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
-        <div class="gx-gal">
-          <figure><img src="/_blob/e592bc5b881a67593f4b1dc25c152c84" alt="Cal Hampton" loading="lazy"><figcaption>Cal Hampton</figcaption></figure>
-          <figure><img src="/_blob/b95b0be81a3a6fbb62cf068e6050fc25" alt="Raul Bautista" loading="lazy"><figcaption>Raul Bautista</figcaption></figure>
-          <figure><img src="/_blob/9bc30e9db3caf007622c0e59f2d5c61c" alt="Mapa de Leonida" loading="lazy"><figcaption>Mapa de Leonida</figcaption></figure>
-        </div>
       </div>
       </div>
     </div>
   </section>
 
   <section class="gx-band gx-sec gx-alt" id="mercado">
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/51ba57f148726ade60c363c371df2b7a" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/9bda47c2628359966a12be4134081fca" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">La bolsa</p>
       <h2 class="x-ambos">Mercado: la bolsa no premia el <em>mes</em> del lanzamiento</h2>
@@ -408,6 +433,7 @@
   </section>
 
   <section class="gx-band gx-sec" id="ingresos">
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/d0bbbe0dfd0e836b646aa85e6a156994" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/8b573e71b1eb40b144663b3a5c58afa0" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">Los ingresos</p>
       <h2 class="x-ambos">Ingresos: GTA VI es <em>3 veces</em> GTA V, no 5</h2>
@@ -434,6 +460,7 @@
   </section>
 
   <section class="gx-band gx-sec gx-alt" id="sociedad">
+    <div class="gx-bgl" aria-hidden="true"><img class="gx-bgl-v" src="/_blob/2e6b6ee714cf8bbacde7b76706d42507" alt="" loading="lazy"><img class="gx-bgl-vi" src="/_blob/15c818ed45a77528009433418ebdbba1" alt="" loading="lazy"></div>
     <div class="gx-in">
       <p class="gx-eyebrow">La gente</p>
       <h2 class="x-ambos">Sociedad: más expectativa y un pico de <em>"call in sick"</em></h2>
