@@ -30,6 +30,20 @@
   .t-ambos .gx-cut { opacity: 1; }
   .t-ambos .gx-scene-v { clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%); }
   .t-ambos .gx-scene-vi { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+  .gx { --bg-rgb: 22, 10, 43; } .gx.t-v { --bg-rgb: 14, 19, 17; } .gx.t-ambos { --bg-rgb: 20, 16, 25; }
+  .gx-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gx-scene-v img { object-position: 75% 20%; } .gx-scene-vi img { object-position: 70% 35%; }
+  .t-ambos .gx-scene-v img { object-position: 30% 20%; } .t-ambos .gx-scene-vi img { object-position: 75% 35%; }
+  .gx-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .94) 0%, rgba(var(--bg-rgb), .8) 34%, rgba(var(--bg-rgb), .2) 62%, rgba(var(--bg-rgb), 0) 78%), linear-gradient(0deg, var(--bg) 0, rgba(var(--bg-rgb), 0) 38%); }
+  .gx-credit { position: absolute; right: max(5vw, 16px); top: 10px; margin: 0; font-size: 13px; color: var(--muted); z-index: 1; }
+  .gx-logo { display: block; height: 44px; width: auto; flex: none; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+  .gx-logo-vi { height: 40px; }
+  .gx-ficha h3 .gx-logo { height: 58px; }
+  .gx-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .gx-gal figure { margin: 0; }
+  .gx-gal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+  .gx-gal figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  @media (max-width: 700px) { .gx-shade { background: linear-gradient(180deg, rgba(var(--bg-rgb), .72) 0%, rgba(var(--bg-rgb), .82) 55%, var(--bg) 100%); } }
   .gx-cut { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .t-v .gx-hero-txt { text-shadow: 3px 3px 0 #000, 0 2px 16px rgba(0,0,0,.7); }
   .t-v .gx h1, .gx.t-v h1 { letter-spacing: .01em; }
@@ -144,81 +158,11 @@
 
 <div class="gx t-ambos" data-read lang="es">
   <header class="gx-band gx-hero" id="encabezado">
-    <svg class="gx-scene gx-scene-v" viewBox="0 0 1440 600" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="gx-skyv" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0b1620"/><stop offset=".42" stop-color="#25424f"/><stop offset=".66" stop-color="#7f6a47"/><stop offset=".82" stop-color="#e0a04e"/><stop offset=".93" stop-color="#f6d27a"/>
-        </linearGradient>
-        <radialGradient id="gx-hazev"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1440" height="600" fill="url(#gx-skyv)"/>
-      <circle cx="860" cy="440" r="250" fill="url(#gx-hazev)" opacity=".6"/>
-      <circle cx="860" cy="440" r="78" fill="#ffe2a0"/>
-      <path d="M0 430 C120 386 230 372 350 392 C470 410 580 362 720 368 C860 374 990 408 1120 396 C1250 386 1360 404 1440 410 L1440 600 L0 600 Z" fill="#5d5c4e" opacity=".75"/>
-      <g fill="#182124" transform="translate(250 0)">
-        <rect x="300" y="336" width="40" height="190"/><rect x="344" y="292" width="34" height="234"/><rect x="382" y="246" width="48" height="280"/><rect x="434" y="300" width="30" height="226"/>
-        <rect x="468" y="214" width="40" height="312"/><rect x="512" y="268" width="46" height="258"/><rect x="562" y="312" width="30" height="214"/><rect x="596" y="342" width="42" height="184"/>
-        <path d="M468 214 L488 190 L508 214 Z"/><rect x="486" y="170" width="4" height="22"/>
-      </g>
-      <path d="M1000 372 C1010 344 1050 344 1060 372 Z" fill="#182124"/><rect x="980" y="372" width="100" height="16" fill="#182124"/>
-      <g fill="#f6d27a" opacity=".55" transform="translate(250 0)">
-        <rect x="392" y="262" width="6" height="4"/><rect x="410" y="290" width="6" height="4"/><rect x="392" y="318" width="6" height="4"/><rect x="478" y="236" width="6" height="4"/>
-        <rect x="494" y="270" width="6" height="4"/><rect x="478" y="304" width="6" height="4"/><rect x="524" y="288" width="6" height="4"/><rect x="540" y="330" width="6" height="4"/><rect x="354" y="312" width="6" height="4"/>
-      </g>
-      <path d="M0 476 C150 446 262 454 384 474 C522 496 700 462 860 472 C1000 480 1200 462 1440 472 L1440 600 L0 600 Z" fill="#283330"/>
-      <g fill="#0f1517">
-        <path d="M0 500 C400 488 900 506 1440 514 L1440 530 C900 522 400 506 0 516 Z"/>
-        <rect x="90" y="512" width="14" height="88"/><rect x="330" y="506" width="14" height="94"/><rect x="570" y="503" width="14" height="97"/><rect x="810" y="508" width="14" height="92"/><rect x="1050" y="514" width="14" height="86"/><rect x="1290" y="520" width="14" height="80"/>
-      </g>
-      <rect y="556" width="1440" height="44" fill="#0b0f10"/>
-      <g fill="#0a0e0f">
-        <path d="M128 600 C126 480 132 360 142 250 L148 250 C140 360 136 480 140 600 Z"/>
-        <path d="M145 252 C120 236 96 238 80 252 C102 244 122 246 144 258 Z"/><path d="M145 252 C134 228 114 218 96 220 C116 228 132 240 143 258 Z"/>
-        <path d="M145 252 C160 230 182 222 202 226 C180 230 162 242 148 258 Z"/><path d="M145 252 C170 244 194 252 206 268 C188 258 168 254 148 258 Z"/>
-        <path d="M216 600 C214 500 220 400 228 300 L234 300 C226 400 222 500 226 600 Z"/>
-        <path d="M231 302 C210 288 190 290 176 302 C194 296 212 298 230 308 Z"/><path d="M231 302 C246 284 266 278 284 284 C264 288 248 296 234 308 Z"/><path d="M231 302 C252 296 272 304 282 318 C266 308 250 306 234 308 Z"/>
-        <path d="M770 600 C768 500 774 400 782 290 L788 290 C780 400 776 500 780 600 Z"/>
-        <path d="M785 292 C764 278 744 280 730 292 C748 286 766 288 784 298 Z"/><path d="M785 292 C800 274 820 268 838 274 C818 278 802 286 788 298 Z"/><path d="M785 292 C806 286 826 294 836 308 C820 298 804 296 788 298 Z"/>
-      </g>
-    </svg>
-    <svg class="gx-scene gx-scene-vi" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="gx-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#160a2b"/><stop offset=".38" stop-color="#36105a"/><stop offset=".62" stop-color="#9c1663"/><stop offset=".8" stop-color="#ff5a46"/><stop offset=".9" stop-color="#ffa64d"/>
-        </linearGradient>
-        <linearGradient id="gx-sunf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ff8a45"/><stop offset="1" stop-color="#ff2f86"/></linearGradient>
-        <linearGradient id="gx-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f5c"/><stop offset="1" stop-color="#160a2b"/></linearGradient>
-        <mask id="gx-cut"><rect width="1440" height="600" fill="#fff"/><g fill="#000"><rect x="0" y="392" width="1440" height="5"/><rect x="0" y="414" width="1440" height="7"/><rect x="0" y="438" width="1440" height="9"/><rect x="0" y="462" width="1440" height="11"/></g></mask>
-      </defs>
-      <rect width="1440" height="600" fill="url(#gx-sky)"/>
-      <circle cx="1040" cy="478" r="190" fill="url(#gx-sunf)" mask="url(#gx-cut)"/>
-      <g fill="#5b1667" opacity=".85">
-        <rect x="770" y="430" width="34" height="58"/><rect x="808" y="408" width="22" height="80"/><rect x="834" y="440" width="40" height="48"/>
-        <rect x="1236" y="418" width="26" height="70"/><rect x="1266" y="396" width="18" height="92"/><rect x="1288" y="436" width="44" height="52"/><rect x="1336" y="424" width="24" height="64"/>
-      </g>
-      <rect y="486" width="1440" height="114" fill="url(#gx-sea)"/>
-      <g fill="#ff8ab0" opacity=".55">
-        <rect x="930" y="500" width="220" height="3" rx="1.5"/><rect x="960" y="514" width="160" height="3" rx="1.5"/><rect x="985" y="530" width="110" height="3" rx="1.5"/><rect x="1010" y="548" width="60" height="3" rx="1.5"/>
-      </g>
-      <g fill="#0c0418">
-        <path d="M1356 600 C1350 520 1360 430 1392 330 L1402 333 C1372 432 1364 520 1372 600 Z"/>
-        <path d="M1397 332 C1350 300 1290 300 1250 330 C1300 312 1350 318 1394 340 Z"/>
-        <path d="M1397 332 C1370 280 1320 252 1270 252 C1320 270 1360 298 1392 338 Z"/>
-        <path d="M1397 332 C1410 280 1450 250 1500 250 L1500 262 C1460 266 1424 296 1402 340 Z"/>
-        <path d="M1397 332 C1440 316 1490 330 1520 372 C1480 344 1440 338 1400 342 Z"/>
-        <path d="M1397 332 C1380 352 1350 396 1342 440 C1366 400 1384 370 1404 340 Z"/>
-        <path d="M1206 600 C1204 545 1212 490 1230 440 L1238 442 C1222 492 1216 546 1220 600 Z"/>
-        <path d="M1234 441 C1205 420 1166 418 1140 438 C1172 428 1204 432 1231 447 Z"/>
-        <path d="M1234 441 C1220 410 1190 394 1160 392 C1192 404 1214 422 1230 446 Z"/>
-        <path d="M1234 441 C1250 410 1282 398 1312 402 C1282 410 1256 426 1238 447 Z"/>
-        <path d="M1234 441 C1262 436 1292 452 1306 478 C1284 460 1260 452 1236 448 Z"/>
-        <path d="M64 600 C70 510 54 420 18 330 L8 334 C42 424 56 512 48 600 Z"/>
-        <path d="M13 332 C60 302 116 304 150 334 C106 318 60 322 16 342 Z"/>
-        <path d="M13 332 C40 284 86 258 132 260 C88 276 50 302 18 338 Z"/>
-        <path d="M13 332 C20 360 46 400 54 444 C34 402 18 372 8 340 Z"/>
-      </g>
-    </svg>
+    <div class="gx-scene gx-scene-v" aria-hidden="true"><img src="/_blob/f7597bd2ef93271ebd4edd6625728d6b" alt=""></div>
+    <div class="gx-scene gx-scene-vi" aria-hidden="true"><img src="/_blob/a19c7651ce1e235c631e623041621d04" alt=""></div>
+    <div class="gx-shade" aria-hidden="true"></div>
     <svg class="gx-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="56" y1="0" x2="44" y2="100" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <p class="gx-credit">Imágenes: Rockstar Games</p>
     <div class="gx-in">
       <div class="gx-hero-txt">
         <p class="gx-kick x-ambos">GTA V (2013) frente a GTA VI (2026) · corte 17 dic 2026 · USD de nov 2026</p>
@@ -231,8 +175,8 @@
         <p class="gx-lede x-v">Récord de su época: <b data-draw="fv" data-source="ingresos" data-field="valor_musd_nov2026" data-where="id_hito=V02" data-fmt="musd">—</b> de hoy en 3 días y <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=V05" data-fmt="mill">—</b> de copias a los 8 meses. Aun así, la acción de Take-Two quedó <b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b> frente al mercado en su mes de lanzamiento.</p>
         <p class="gx-lede x-vi">Antes de salir ya llevaba <b data-draw="fv" data-source="copias" data-field="millones" data-where="id_hito=VI02" data-fmt="mill">—</b> de copias en preventa. Su semana de lanzamiento, las búsquedas de "call in sick" en EE. UU. subieron <b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b>, y la acción de Take-Two quedó <b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b> frente al mercado en su primer mes.</p>
         <div class="gx-chips" aria-hidden="true">
-          <span class="gx-wm-w s-v"><b class="gx-wm gx-wm-v">GTA V</b>Los Santos · 17 sep 2013</span>
-          <span class="gx-wm-w s-vi"><b class="gx-wm gx-wm-vi">GTA VI</b>Vice City · 19 nov 2026</span>
+          <span class="gx-wm-w s-v"><img class="gx-logo gx-logo-v" src="/_blob/8f9e9d984d16f4b1bdc4704ab6c706fc" alt="GTA V">Los Santos · 17 sep 2013</span>
+          <span class="gx-wm-w s-vi"><img class="gx-logo gx-logo-vi" src="/_blob/46004c85822e28503ddbb200789eed68" alt="GTA VI">Vice City · 19 nov 2026</span>
         </div>
         <div class="gx-ctl" id="control-juego">
           <span class="gx-ctl-l" id="lbl-juego">Ver en los gráficos</span>
@@ -319,7 +263,7 @@
       <p class="gx-sec-p">Dinero en USD de noviembre de 2026 salvo el precio, que se muestra en dólares de su época. Copias e ingresos son cifras publicadas por Take-Two.<span class="s-vi"> El ingreso del primer día de GTA VI está pendiente de verificar en su informe oficial.</span></p>
       <div class="gx-fichas">
       <div class="gx-card gx-ficha s-v" id="ficha-v" data-embeddable>
-        <h3><b class="gx-wm gx-wm-v">GTA V</b><span>Los Santos · 2013</span></h3>
+        <h3><img class="gx-logo gx-logo-v" src="/_blob/8f9e9d984d16f4b1bdc4704ab6c706fc" alt="GTA V"><span>Los Santos · 2013</span></h3>
         <dl>
           <dt>Lanzamiento</dt><dd>17 sep 2013 · PS3 y Xbox 360</dd>
           <dt>Precio estándar</dt><dd><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA V" data-fmt="usd">—</b> <span class="gx-q">· <b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nov2026" data-where="juego=GTA V" data-fmt="usd">—</b> de hoy</span></dd>
@@ -331,9 +275,14 @@
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA V&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA V&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
+        <div class="gx-gal">
+          <figure><img src="/_blob/ee59e20797d608c8d1fac254957bac3a" alt="Franklin, Michael y Trevor" loading="lazy"><figcaption>Franklin, Michael y Trevor</figcaption></figure>
+          <figure><img src="/_blob/1d8e972a3fa7584a80371c1068c286ce" alt="Michael en Los Santos" loading="lazy"><figcaption>Michael en Los Santos</figcaption></figure>
+          <figure><img src="/_blob/35367359d51b643e8f2b1a1e9f8c9fbc" alt="Mapa de Los Santos" loading="lazy"><figcaption>Mapa de Los Santos</figcaption></figure>
+        </div>
       </div>
       <div class="gx-card gx-ficha s-vi" id="ficha-vi" data-embeddable>
-        <h3><b class="gx-wm gx-wm-vi">GTA VI</b><span>Vice City · 2026</span></h3>
+        <h3><img class="gx-logo gx-logo-vi" src="/_blob/46004c85822e28503ddbb200789eed68" alt="GTA VI"><span>Vice City · 2026</span></h3>
         <dl>
           <dt>Lanzamiento</dt><dd>19 nov 2026 · PS5 y Xbox Series X|S</dd>
           <dt>Precio estándar</dt><dd><b data-draw="fv" data-source="precios_juego" data-field="precio_usd_nominal" data-where="juego=GTA VI" data-fmt="usd">—</b> <span class="gx-q">· Ultimate: 99,99 USD</span></dd>
@@ -345,6 +294,11 @@
           <dt>TTWO vs. mercado, su mes</dt><dd><b data-draw="fv" data-source="retornos" data-field="exceso_pp" data-where="juego=GTA VI&amp;ventana=mes_lanzamiento" data-fmt="pp">—</b></dd>
           <dt>"call in sick", su semana</dt><dd><b data-draw="fv" data-source="ausentismo" data-field="var_vs_8_previas_pct" data-where="juego=GTA VI&amp;termino=call in sick" data-fmt="pct">—</b> <span class="gx-q">vs. 8 semanas previas</span></dd>
         </dl>
+        <div class="gx-gal">
+          <figure><img src="/_blob/e592bc5b881a67593f4b1dc25c152c84" alt="Cal Hampton" loading="lazy"><figcaption>Cal Hampton</figcaption></figure>
+          <figure><img src="/_blob/b95b0be81a3a6fbb62cf068e6050fc25" alt="Raul Bautista" loading="lazy"><figcaption>Raul Bautista</figcaption></figure>
+          <figure><img src="/_blob/9bc30e9db3caf007622c0e59f2d5c61c" alt="Mapa de Leonida" loading="lazy"><figcaption>Mapa de Leonida</figcaption></figure>
+        </div>
       </div>
       </div>
     </div>
@@ -450,7 +404,7 @@
         <li><b>Fuentes:</b> Yahoo Finance (precios), Google Trends (búsquedas), FRED/BLS (CPI), comunicados de Take-Two ante la SEC (GTA V) y prensa que cita a Take-Two (GTA VI, pendiente de verificar en el 8-K).</li>
         <li><b>Reconciliación:</b> cada cifra se calculó por SQL, pandas y este tablero; 44 de 46 comparaciones coinciden exactamente y las otras dos están explicadas.</li>
         <li><b>Límites:</b> son dos casos; el precio de TTWO depende de más cosas que GTA; Google Trends es relativo; las encuestas miden intención; GTA VI lleva menos de un mes en el mercado.</li>
-        <li><b>Estilo visual:</b> cada juego tiene su ambiente (Los Santos para GTA V, Vice City para GTA VI), dibujado para este tablero; no usa logotipos, arte ni marcas de Rockstar Games o Take-Two.</li>
+        <li><b>Imágenes y logotipos:</b> arte oficial de Rockstar Games, usado con fines académicos y sin relación con la empresa. Este tablero es un análisis independiente.</li>
       </ul>
     </details>
   </div>

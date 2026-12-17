@@ -3,3 +3,4 @@ datos/descarga_nueva/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+tablero/dashboard/img/
